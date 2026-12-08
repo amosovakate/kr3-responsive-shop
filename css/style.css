@@ -717,3 +717,18 @@ header {
 main {
   padding-top: var(--space-lg);
 }
+
+/* Стили для сообщений об ошибках валидации */
+.error-message {
+  display: block;
+  color: #b00020; /* Красный цвет */
+  font-size: 13px;
+  margin-top: 4px;
+  min-height: 18px; /* Чтобы верстка не прыгала, когда появляется ошибка */
+}
+
+.order-form__input.error,
+.order-form__select.error {
+  border-color: #b00020;
+  background-color: #fff5f5;
+}
