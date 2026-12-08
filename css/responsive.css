@@ -1,0 +1,113 @@
+/* =========================================================
+   Базовые правила (Mobile First)
+   ========================================================= */
+img, video {
+    max-width: 100%;
+    height: auto;
+}
+
+body {
+    overflow-x: hidden; /* Убираем горизонтальный скролл страницы */
+}
+
+/* Таблицы скроллятся внутри себя, не ломая страницу */
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================
+   Адаптация для планшетов и мобильных (до 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+    /* --- Шапка и навигация --- */
+    .site-header__inner {
+        display: flex;
+        flex-direction: column; /* Логотип и меню встают друг под друга */
+        align-items: center;
+        padding: var(--space-md); /* Чуть уменьшаем отступы */
+    }
+
+    .site-nav {
+        width: 100%;
+    }
+
+    .site-nav__list {
+        flex-wrap: wrap; /* Разрешаем ссылкам переноситься на новую строку */
+        justify-content: center;
+        margin-top: var(--space-sm);
+        gap: 6px; /* Уменьшаем зазор */
+    }
+
+    .site-nav__link {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+    /* --- Сетка популярных товаров (на главной и в каталоге) --- */
+    .products-grid {
+        grid-template-columns: 1fr; /* Одна колонка на телефоне */
+        gap: var(--space-md);
+    }
+
+    /* --- Карточки товаров (product.html) --- */
+    .product-row {
+        grid-template-columns: 1fr; /* Картинка и текст друг под другом */
+        gap: var(--space-md);
+    }
+    
+    .product-row__image {
+        height: 200px; /* Уменьшаем высоту картинки на телефоне */
+        font-size: 60px;
+    }
+
+    .product-row__footer {
+        align-items: center; /* Центрируем кнопку и цену */
+        text-align: center;
+    }
+
+    /* --- Каталог: Фильтры и товары --- */
+    .catalog-layout {
+        grid-template-columns: 1fr; /* Фильтры встают над товарами */
+        grid-template-areas: 
+            "filters" 
+            "products";
+        gap: var(--space-md);
+    }
+
+    /* --- Форма заявки (order.html) --- */
+    .order-form {
+        padding: var(--space-md); /* Уменьшаем внутренние отступы */
+        margin-top: var(--space-md);
+    }
+
+    .order-form__actions {
+        flex-direction: column; /* Кнопки друг под другом */
+    }
+
+    .order-form__actions .button {
+        width: 100%; /* Кнопки на всю ширину */
+    }
+    
+    /* Отступ для контента, чтобы шапка не перекрывала текст */
+    section[id] {
+        scroll-margin-top: 300px; /* Увеличиваем, т.к. шапка стала выше */
+    }
+}
+
+/* =========================================================
+   Адаптация для планшетов (от 768px до 1024px)
+   ========================================================= */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшете */
+    }
+    
+    .catalog-layout {
+        grid-template-columns: 200px 1fr; /* Уменьшаем фильтры */
+    }
+
+    .product-row {
+        grid-template-columns: 200px 1fr; /* Уменьшаем картинку товара */
+    }
+}
