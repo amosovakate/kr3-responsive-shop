@@ -15,15 +15,20 @@
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-                <div class="logo">
-                    <span class="logo-icon">✦</span> Shoply
-                </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">
-        🌙
-        </button>
-        <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
-            ❤️ <span id="wishlist-count">0</span>
-        </a>
+
+        <!-- ЛЕВАЯ КОЛОНКА: Логотип и иконки под ним -->
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">✦</span> Shoply
+            </div>
+            <div class="header-icons">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+                <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
+                    ❤️ <span id="wishlist-count">0</span>
+                </a>
+            </div>
+        </div>
+
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
@@ -36,11 +41,14 @@
               <a class="site-nav__link" href="product.html">Карточки товаров</a>   
           </li>
           <li class="site-nav__item">
-              <a class="site-nav__link" href="order.html">Заявка</a> 
-          </li> 
-          <li class="site-nav__item">
             <a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a>
           </li>
+            <li class="site-nav__item">
+                <a class="site-nav__link" href="cart.html">Корзина 🛒</a>
+            </li>
+            <li class="site-nav__item">
+                <a class="site-nav__link" href="checkout.html">Заказы</a>
+            </li>
         </ul>
       </nav>
     </div>

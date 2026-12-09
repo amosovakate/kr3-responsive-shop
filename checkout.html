@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа — Shoply</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/checkout.js" defer></script> <!-- Скрипт для этой страницы -->
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <div class="header-left">
+                <div class="logo"><span class="logo-icon">✦</span> Shoply</div>
+                <div class="header-icons">
+                    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+                    <a href="#" class="wishlist-link" aria-label="Избранное">❤️ <span id="wishlist-count">0</span></a>
+                </div>
+            </div>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="product.html">Карточки товаров</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина 🛒</a></li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link site-nav__link--active" href="checkout.html">Заказы</a>
+                    </li>
+                    <li class="site-nav__item">
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 20px; padding-bottom: 80px;">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки" style="margin-bottom: 20px;">
+            <a href="index.html" class="breadcrumbs__link">Главная</a> / 
+            <a href="cart.html" class="breadcrumbs__link">Корзина</a> / 
+            <span class="breadcrumbs__current">Оформление заказа</span>
+        </nav>
+
+        <h1 style="margin-bottom: 30px;">Оформление заказа</h1>
+
+        <div style="display: grid; grid-template-columns: 1fr 400px; gap: 40px; align-items: start;">
+            
+            <!-- ЛЕВАЯ ЧАСТЬ: Форма -->
+            <div style="background: var(--color-bg); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                <h2 style="font-size: 20px; margin-top: 0; margin-bottom: 20px;">Данные получателя</h2>
+                
+                <form id="checkout-form" novalidate>
+                    <div class="order-form__field">
+                        <label class="order-form__label" for="name">Ваше имя *</label>
+                        <input class="order-form__input" id="name" name="name" type="text" placeholder="Иван Иванов" required minlength="2">
+                        <small class="error-message" id="error-name"></small>
+                    </div>
+
+                    <div class="order-form__field">
+                        <label class="order-form__label" for="phone">Телефон *</label>
+                        <input class="order-form__input" id="phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" required>
+                        <small class="error-message" id="error-phone"></small>
+                    </div>
+
+                    <div class="order-form__field">
+                        <label class="order-form__label" for="email">E-mail *</label>
+                        <input class="order-form__input" id="email" name="email" type="email" placeholder="example@mail.ru" required>
+                        <small class="error-message" id="error-email"></small>
+                    </div>
+
+                    <div class="order-form__field">
+                        <label class="order-form__label" for="address">Адрес доставки *</label>
+                        <input class="order-form__input" id="address" name="address" type="text" placeholder="Город, улица, дом, квартира" required>
+                        <small class="error-message" id="error-address"></small>
+                    </div>
+
+                    <div class="order-form__field">
+                        <label class="order-form__label" for="comment">Комментарий к заказу</label>
+                        <textarea class="order-form__textarea" id="comment" name="comment" rows="3" placeholder="Домофон, подъезд и т.д."></textarea>
+                    </div>
+
+                    <div class="order-form__field">
+                        <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer;">
+                            <input type="checkbox" id="agree" required>
+                            Я согласен с условиями обработки персональных данных
+                        </label>
+                        <small class="error-message" id="error-agree"></small>
+                    </div>
+
+                    <button type="submit" class="button button--primary" style="width: 100%; padding: 15px; font-size: 18px; margin-top: 10px;">
+                        Подтвердить заказ
+                    </button>
+                </form>
+            </div>
+
+            <!-- ПРАВАЯ ЧАСТЬ: Ваш заказ (Сводка) -->
+            <aside style="background: var(--color-surface); padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); position: sticky; top: 20px;">
+                <h2 style="font-size: 20px; margin-top: 0; margin-bottom: 20px;">Ваш заказ</h2>
+                
+                <!-- Сюда JS вставит список товаров -->
+                <div id="checkout-items" style="margin-bottom: 20px; display: flex; flex-direction: column; gap: 15px;"></div>
+                
+                <hr style="border: none; border-top: 1px solid var(--color-border); margin: 20px 0;">
+                
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px;">
+                    <span>Доставка:</span>
+                    <span id="checkout-delivery-cost">Самовывоз (0 руб.)</span>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 24px; font-weight: bold; margin-top: 20px;">
+                    <span>Итого:</span>
+                    <span id="checkout-total" style="color: var(--color-primary);">0</span> <span style="font-size: 16px; font-weight: normal;">руб.</span>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+        
+
+        <!-- Колонка 1: Слева (Логотип и описание) -->
+        <div class="footer-col"> <!-- Убрали класс footer-card -->
+        <div class="logo">
+            <span class="logo-icon">✦</span> Shoply
+        </div>
+        <p class="description">
+            Маркетплейс с широким выбором товаров по лучшим ценам. Проверенные продавцы, удобная доставка и безопасные платежи. Всё для вашего комфортного шопинга в одном месте.
+        </p>
+        </div>
+
+        <!-- Колонка 2: Навигация (По центру) -->
+        <div class="footer-col footer-nav">
+        <h3>Навигация</h3>
+        <ul>
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">Каталог</a></li>
+            <li><a href="#">Карточки товаров</a></li>
+            <li><a href="#">Заявка</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+        </div>
+
+        <!-- Колонка 3: Контакты (Справа) -->
+        <div class="footer-col footer-contacts">
+        <h3>Контакты</h3>
+        
+        <div class="contact-item">
+            <span class="icon">📍</span>
+            <span>г. Москва, Большой Златоустинский переулок, 3Ас2</span>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">📞</span>
+            <div>
+            <a href="tel:+79455713962" class="phone">+7 (945) 571-39-62</a>
+            <div class="schedule">Приём звонков: 10:00 – 21:00</div>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@faktura.ru">info@shoply.ru</a>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">✈️</span>
+            <a href="#">Telegram: shoply.tg.com</a>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">Ⓥ</span>
+            <a href="#">Вконтакте: shoply.vk.com</a>
+        </div>
+        </div>
+
+    </div>
+    </footer>
+</body>
+</html>
