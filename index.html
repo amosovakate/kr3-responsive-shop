@@ -13,18 +13,25 @@
     <script src="js/main.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="site-header__inner">
-            <a class="site-header__logo" href="index.html">ShopProject</a>
-            
-            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-            
-            <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
-                ❤️ <span id="wishlist-count">0</span>
-            </a>
+<header class="site-header">
+    <div class="site-header__inner">
+        
+        <!-- ЛЕВАЯ КОЛОНКА: Логотип и иконки под ним -->
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">✦</span> Shoply
+            </div>
+            <div class="header-icons">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+                <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
+                    ❤️ <span id="wishlist-count">0</span>
+                </a>
+            </div>
+        </div>
 
-            <nav class="site-nav" aria-label="Основная навигация">
-                <ul class="site-nav__list">
+        <!-- ПРАВАЯ (ЦЕНТРАЛЬНАЯ) ЧАСТЬ: Меню -->
+        <nav class="site-nav" aria-label="Основная навигация">
+            <ul class="site-nav__list">
                 <li class="site-nav__item">
                     <a class="site-nav__link site-nav__link--active" href="index.html">Главная</a>
                 </li>
@@ -39,15 +46,6 @@
                 </li> 
                 <li class="site-nav__item">
                     <a class="site-nav__link" href="contacts.html">Контакты</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
                 </li>
                 </ul>
             </nav>
@@ -115,25 +113,56 @@
     </p>
 
     <main>
-        <section class="hero">
-            <h1>Учебный интернет-магазин</h1>
-            <p>
-                Это стартовая страница учебного frontend-проекта.
-                В дальнейшем на её основе будет разработан многостраничный сайт
-                интернет-магазина или каталога услуг.
-            </p>
-            <a class="button" href="#popular">Перейти к товарам</a>
-        </section>
+        <!-- Блок О нас / Наша миссия -->
+        <section class="section about-section" id="about">
+            <div class="about-container">
+                
+                <!-- Левая колонка: Картинка -->
+                <div class="about-image-wrapper">
+                    <!-- Замените src на путь к вашей картинке. 
+                        Если картинки нет, я поставил красивую заглушку с градиентом. -->
+                    <img src="images/pic7.png" alt="Наша команда" class="about-image">
 
-        <section class="section" id="advantages">
-            <h2>Преимущества проекта</h2>
+                </div>
 
-            <ul class="advantages-list">
-                <li>понятная HTML-структура;</li>
-                <li>семантические блоки страницы;</li>
-                <li>подключение внешнего CSS-файла;</li>
-                <li>подготовка к разработке многостраничного сайта.</li>
-            </ul>
+                <!-- Правая колонка: Текст -->
+                <div class="about-content">
+                    <span class="about-badge">О компании</span>
+                    <h2>Наша миссия — делать покупки простыми</h2>
+                    <p class="about-description">
+                        Мы создали Shoply, чтобы вы могли находить качественные товары по честным ценам без лишних сложностей. 
+                        Мы верим, что онлайн-шопинг должен приносить радость, а не стресс.
+                    </p>
+                    
+                    <!-- Мини-преимущества в виде списка с галочками -->
+                    <ul class="about-features">
+                        <li>
+                            <span class="about-icon">✓</span>
+                            <div>
+                                <strong>Только проверенные продавцы</strong>
+                                <p>Каждый продавец проходит модерацию, чтобы вы получали только качественный товар.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="about-icon">✓</span>
+                            <div>
+                                <strong>Быстрая доставка</strong>
+                                <p>Отправляем заказы в день оплаты и отслеживаем каждый шаг до вашей двери.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="about-icon">✓</span>
+                            <div>
+                                <strong>Поддержка 24/7</strong>
+                                <p>Наши менеджеры всегда на связи и готовы помочь с выбором или возвратом.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- Кнопка-ссылка -->
+                    <a href="#popular" class="button button--primary about-button">Перейти к покупкам</a>
+                </div>
+            </div>
         </section>
 
         <section class="section" id="popular">
@@ -215,23 +244,140 @@
 
         </div>
         </section>
+    <!-- Блок Отзывы -->
+    <section class="section" id="reviews">
+        <h2>Отзывы наших покупателей</h2>
+        
+        <div class="reviews-grid">
+            
+            <!-- Отзыв 1 -->
+            <article class="review-card">
+                <div class="review-card__header">
+                    <div class="review-card__avatar" style="background-color: #e3f2fd;">👩‍💼</div>
+                    <div class="review-card__info">
+                        <h3 class="review-card__name">Анна С.</h3>
+                        <div class="review-card__rating" aria-label="Оценка 5 из 5">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-card__text">
+                    Заказывала наушники для учебы. Доставили очень быстро, всего за 2 дня! Качество звука отличное, микрофон работает четко. Обязательно вернусь за клавиатурой.
+                </p>
+                <span class="review-card__date">12 октября 2023</span>
+            </article>
 
-        <aside class="aside-info">
-            <h2>Информация для студентов</h2>
-            <p>
-                На следующих практических занятиях этот проект будет расширяться:
-                появятся формы, модальное окно, дополнительные страницы, Flex/Grid,
-                БЭМ-структура и адаптивная версия сайта.
-            </p>
-        </aside>
+            <!-- Отзыв 2 -->
+            <article class="review-card">
+                <div class="review-card__header">
+                    <div class="review-card__avatar" style="background-color: #f3e5f5;">👨‍💻</div>
+                    <div class="review-card__info">
+                        <h3 class="review-card__name">Дмитрий В.</h3>
+                        <div class="review-card__rating" aria-label="Оценка 5 из 5">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-card__text">
+                    Отличный магазин. Брал мышку и коврик. Цены ниже, чем в оффлайн-магазинах, плюс удобная оплата. Служба поддержки ответила на все вопросы за пару минут.
+                </p>
+                <span class="review-card__date">05 ноября 2023</span>
+            </article>
 
-        <footer id="contacts">
-            <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-            <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-        </footer>
+            <!-- Отзыв 3 -->
+            <article class="review-card">
+                <div class="review-card__header">
+                    <div class="review-card__avatar" style="background-color: #e8f5e9;">👩‍🎓</div>
+                    <div class="review-card__info">
+                        <h3 class="review-card__name">Елена К.</h3>
+                        <div class="review-card__rating" aria-label="Оценка 4 из 5">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-card__text">
+                    Покупала зарядное устройство для ноутбука. Все оригинальное, упаковка целая. Единственное, курьер немного задержался, но менеджер предупредил заранее. Рекомендую!
+                </p>
+                <span class="review-card__date">20 ноября 2023</span>
+            </article>
+
+        </div>
+    </section>
+    <!-- Блок с картой -->
+    <section class="section" id="map-section">
+        <h2>Как нас найти</h2>
+        
+        <div class="map-wrapper">
+            <!-- Карта Яндекса по адресу: Большой Златоустинский переулок, 3Ас2 -->
+            <iframe 
+                src="https://yandex.ru/map-widget/v1/?ll=37.633293%2C55.759802&amp;z=17&amp;pt=37.633293%2C55.759802%2Cpm2rdm"
+                width="100%" 
+                height="400" 
+                frameborder="0" 
+                allowfullscreen="true"
+                aria-label="Карта: Москва, Большой Златоустинский переулок, 3Ас2">
+            </iframe>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+        
+
+        <!-- Колонка 1: Слева (Логотип и описание) -->
+        <div class="footer-col"> <!-- Убрали класс footer-card -->
+        <div class="logo">
+            <span class="logo-icon">✦</span> Shoply
+        </div>
+        <p class="description">
+            Маркетплейс с широким выбором товаров по лучшим ценам. Проверенные продавцы, удобная доставка и безопасные платежи. Всё для вашего комфортного шопинга в одном месте.
+        </p>
+        </div>
+
+        <!-- Колонка 2: Навигация (По центру) -->
+        <div class="footer-col footer-nav">
+        <h3>Навигация</h3>
+        <ul>
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">Каталог</a></li>
+            <li><a href="#">Карточки товаров</a></li>
+            <li><a href="#">Заявка</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+        </div>
+
+        <!-- Колонка 3: Контакты (Справа) -->
+        <div class="footer-col footer-contacts">
+        <h3>Контакты</h3>
+        
+        <div class="contact-item">
+            <span class="icon">📍</span>
+            <span>г. Москва, Большой Златоустинский переулок, 3Ас2</span>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">📞</span>
+            <div>
+            <a href="tel:+79455713962" class="phone">+7 (945) 571-39-62</a>
+            <div class="schedule">Приём звонков: 10:00 – 21:00</div>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@faktura.ru">info@shoply.ru</a>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">✈️</span>
+            <a href="#">Telegram: shoply.tg.com</a>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">Ⓥ</span>
+            <a href="#">Вконтакте: shoply.vk.com</a>
+        </div>
+        </div>
+
+    </div>
+    </footer>
     </main>
 
-    <button class="scroll-top" type="button" aria-label="Наверх">↑</button>
+    <button class="scroll-top" type="button" aria-label="Up">Up↑</button>
     <!-- Модальное окно Избранного -->
     <dialog class="wishlist-dialog" id="wishlist-dialog" aria-labelledby="wishlist-title">
     <div class="wishlist-dialog__header">

@@ -1006,3 +1006,805 @@ body.dark-theme .button--primary {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* --- Настройки цветов (Замените на свои) --- */
+:root {
+  --footer-bg: #3e312b;        /* Цвет фона подвала (как на 1 фото, но темнее) */
+  --text-main: #ffffff;        /* Основной цвет текста */
+  --text-muted: #b0b0b0;       /* Цвет второстепенного текста */
+  --card-bg: #fdfdfd;          /* Цвет белой карточки */
+  --card-text: #555555;        /* Цвет текста в карточке */
+  --accent-color: #c5a059;     /* Цвет иконок и логотипа (золотистый) */
+}
+
+/* --- Общие стили подвала --- */
+.site-footer {
+  background-color: var(--footer-bg);
+  color: var(--text-main);
+  padding: 60px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Или ваш шрифт */
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  /* Делаем 3 колонки: 1-я шире (для карточки), 2 и 3 обычные */
+  grid-template-columns: 1.2fr 0.8fr 1.2fr; 
+  gap: 40px; /* Расстояние между колонками */
+  align-items: start;
+}
+
+/* --- Колонка 1: Карточка --- */
+.footer-card {
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  padding: 30px;
+  border-radius: 15px; /* Скругление углов */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.footer-card .logo {
+  font-family: 'Georgia', serif; /* Шрифт с засечками для логотипа */
+  font-size: 24px;
+  color: #6b4c3a; /* Темно-коричневый цвет логотипа */
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-card .logo-icon {
+  color: var(--accent-color);
+  font-size: 20px;
+}
+
+.footer-card .description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #666;
+}
+
+/* --- Заголовки колонок --- */
+.footer-nav h3, 
+.footer-contacts h3 {
+  font-size: 18px;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* --- Колонка 2: Навигация --- */
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li {
+  margin-bottom: 15px;
+}
+
+.footer-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+  color: var(--accent-color); /* Подсветка при наведении */
+}
+
+/* --- Колонка 3: Контакты --- */
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start; /* Выравнивание по верхнему краю для многострочного текста */
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.contact-item .icon {
+  color: var(--accent-color); /* Золотистый цвет иконок */
+  font-size: 18px;
+  margin-top: 2px; /* Небольшая коррекция для выравнивания */
+}
+
+.contact-item a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contact-item a:hover {
+  color: var(--text-main);
+}
+
+.contact-item .phone {
+  color: var(--text-main); /* Телефон чуть ярче */
+  font-weight: 500;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.contact-item .schedule {
+  font-size: 13px;
+  color: #888; /* Более бледный цвет для графика */
+}
+
+/* --- Адаптивность для мобильных --- */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr; /* Одна колонка */
+    gap: 30px;
+  }
+  
+  .footer-card {
+    order: -1; /* Карточка будет первой */
+  }
+}
+
+/* --- Настройки цветов (БЕЗ коричневого) --- */
+:root {
+  --footer-bg: #f4f4f4;        /* Светло-серый фон на всю ширину */
+  --text-main: #1a1a1a;        /* Темный текст */
+  --text-muted: #555555;
+  --card-bg: #ffffff;          /* Белая карточка */
+  --accent-color: #b8955c;     /* Золотой акцент для иконок/лого */
+}
+
+/* --- ПОДВАЛ НА ВСЮ ШИРИНУ --- */
+.site-footer {
+  width: 100%;                 /* 100% ширины экрана */
+  background-color: var(--footer-bg); /* Цвет фона */
+  padding: 60px 0;             /* Отступы сверху и снизу, по бокам 0 */
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-top: 1px solid #e0e0e0; /* Легкая линия сверху для отделения */
+}
+
+/* --- КОНТЕЙНЕР: распределяет колонки на всю ширину --- */
+.footer-container {
+  width: 100%;
+  max-width: 100%;             /* Убираем ограничение в 1200px */
+  padding: 0 40px;             /* Отступы по бокам, чтобы текст не прилипал */
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between; /* Разносим по краям */
+  align-items: flex-start;     /* Выравнивание по верху */
+  gap: 20px;
+}
+
+/* --- Распределение ширины колонок --- */
+/* Карточка занимает 1 часть */
+.footer-card {
+  flex: 1;                     /* Гибкая ширина */
+  max-width: 400px;            /* Но не больше 400px, чтобы не была огромной */
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Легкая тень */
+}
+
+/* Навигация и Контакты занимают по 1 части */
+.footer-nav, .footer-contacts {
+  flex: 1;
+  padding-top: 10px;
+}
+
+/* --- Оформление текста --- */
+.logo {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.logo-icon {
+  color: var(--accent-color);
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.footer-nav h3, .footer-contacts h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: var(--text-main);
+}
+
+/* --- Списки навигации --- */
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li {
+  margin-bottom: 12px;
+}
+
+.footer-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.footer-nav a:hover {
+  color: var(--text-main); /* Подсветка при наведении */
+}
+
+/* --- Контакты --- */
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.contact-item .icon {
+  color: var(--accent-color);
+  font-size: 18px;
+}
+
+.contact-item a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-item a:hover {
+  color: var(--text-main);
+}
+
+.contact-item .phone {
+  color: var(--text-main);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.contact-item .schedule {
+  font-size: 13px;
+  color: #888;
+}
+
+/* --- Мобильная версия (на узких экранах все в столбик) --- */
+@media (max-width: 900px) {
+  .footer-container {
+    flex-direction: column;
+    padding: 0 20px;
+    gap: 40px;
+  }
+  
+  .footer-card {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* --- Общие стили --- */
+.site-footer {
+  width: 100%;
+  background-color: #f4f4f4;
+  padding: 50px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1a1a1a;
+}
+
+/* --- СЕТКА ДЛЯ ТРЕХ КОЛОНОК --- */
+.footer-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 40px;
+  margin: 0 auto;
+  
+  /* Используем Grid для жесткого деления на 3 колонки */
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* Три равные колонки */
+  gap: 20px; /* Расстояние между колонками */
+  align-items: start; /* Выравнивание по верхнему краю */
+}
+
+/* --- Левая карточка --- */
+.footer-card {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  /* Убираем max-width, чтобы она занимала свою часть сетки */
+  width: 100%; 
+  box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
+}
+
+/* --- Центральная колонка (Навигация) --- */
+.footer-nav {
+  /* Сетка ставит её ровно по центру благодаря grid-template-columns */
+  padding-left: 40px; /* Небольшой отступ от левой карточки для красоты */
+}
+
+/* --- Правая колонка (Контакты) --- */
+.footer-contacts {
+  /* Сетка ставит её справа */
+  padding-left: 20px; 
+}
+
+/* ... (остальные стили для текста, иконок и списков оставляем без изменений, как в предыдущем ответе) ... */
+
+/* --- Адаптив для мобильных --- */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr; /* В один столбец на телефоне */
+    padding: 0 20px;
+    gap: 40px;
+  }
+  .footer-nav, .footer-contacts {
+    padding-left: 0;
+  }
+}
+
+/* Общие стили для логотипа (работают и сверху, и снизу) */
+.logo {
+  font-family: 'Georgia', 'Times New Roman', serif; /* Шрифт с засечками как на фото */
+  font-size: 24px;         /* Размер шрифта */
+  font-weight: bold;       /* Жирность */
+  color: #222222;          /* Темно-серый цвет текста */
+  display: flex;           /* Чтобы звездочка и текст стояли ровно в ряд */
+  align-items: center;     /* Выравнивание по центру по вертикали */
+  gap: 8px;                /* Расстояние между звездочкой и текстом */
+  text-decoration: none;   /* Если это ссылка, убираем подчеркивание */
+}
+
+/* Стили специально для звездочки */
+.logo-icon {
+  color: #c19b76;          /* Тот самый золотисто-коричневый цвет */
+  font-size: 20px;         /* Размер звездочки (чуть меньше текста) */
+}
+
+/* Кнопка «Наверх» */
+.scroll-top {
+  position: fixed;
+  right: 30px;             /* Отступ от правого края */
+  bottom: 30px;            /* Отступ снизу */
+  z-index: 100;
+  
+  /* Размеры под текст */
+  padding: 12px 24px;      /* Внутренние отступы, чтобы текст дышал */
+  font-size: 16px;         /* Размер шрифта */
+  font-weight: 600;        /* Чуть жирнее для читаемости */
+  font-family: inherit;    /* Наследуем шрифт сайта */
+  color: #ffffff;          /* Белый текст */
+  
+  background-color: var(--color-primary, #0057b8);
+  border: none;
+  border-radius: 50px;     /* Овальная форма (pill) */
+  cursor: pointer;
+  
+  /* Красивая тень */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  
+  /* Плавные анимации */
+  transition: opacity 0.3s ease, transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  
+  /* Выравниваем текст и стрелку по центру */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px; /* Расстояние между текстом и стрелкой */
+
+  /* По умолчанию кнопка скрыта */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+}
+
+/* Когда кнопка появляется (класс добавляет JS) */
+.scroll-top--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Эффект при наведении */
+.scroll-top:hover {
+  background-color: var(--color-primary-dark, #003f86);
+  transform: translateY(-3px); /* Приподнимается */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); /* Тень становится глубже */
+}
+
+/* Эффект при нажатии */
+.scroll-top:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ===============================
+   Блок Отзывы
+   =============================== */
+
+.reviews-grid {
+  display: grid;
+  /* 3 колонки на десктопе, 1 на телефоне */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03); /* Легкая тень для объема */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Легкий эффект при наведении на карточку */
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* Аватарка с эмодзи */
+.review-card__avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  flex-shrink: 0; /* Чтобы не сжималась */
+}
+
+.review-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-card__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.review-card__rating {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #ffb300; /* Золотой цвет для звезд */
+}
+
+.review-card__text {
+  margin: 0 0 var(--space-md) 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-muted);
+  flex-grow: 1; /* Прижимает дату к низу */
+}
+
+.review-card__date {
+  font-size: 13px;
+  color: var(--color-border); /* Или более светлый оттенок muted */
+  font-style: italic;
+}
+
+/* Адаптив для темной темы (если используете) */
+body.dark-theme .review-card {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+body.dark-theme .review-card__name {
+  color: #ffffff;
+}
+body.dark-theme .review-card__date {
+  color: #666;
+}
+
+/* ===============================
+   Блок "О нас / Наша миссия"
+   =============================== */
+
+.about-section {
+  padding: var(--space-xl) 0;
+  margin-bottom: var(--space-xl);
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Две равные колонки */
+  gap: 50px;
+  align-items: center; /* Выравниваем по центру по вертикали */
+}
+
+/* --- Левая часть: Картинка --- */
+.about-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden; /* Чтобы картинка не вылезала за скругления */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  min-height: 400px; /* Минимальная высота, чтобы блок не схлопывался */
+}
+
+.about-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Картинка заполняет блок, не искажаясь */
+  display: block;
+}
+
+/* --- Правая часть: Текст --- */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--space-md);
+  align-self: flex-start; /* Чтобы бейдж не растягивался */
+}
+
+.about-content h2 {
+  font-size: 32px;
+  margin-top: 0;
+  margin-bottom: var(--space-md);
+  line-height: 1.2;
+}
+
+.about-description {
+  font-size: 16px;
+  color: var(--color-muted);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+/* --- Список преимуществ --- */
+.about-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-xl) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.about-features li {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+.about-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  background-color: var(--color-success-bg); /* Светло-зеленый фон */
+  color: var(--color-success); /* Зеленая галочка */
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.about-features strong {
+  display: block;
+  font-size: 16px;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.about-features p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.about-button {
+  align-self: flex-start; /* Кнопка по размеру текста */
+  padding: 12px 24px;
+  font-weight: 600;
+}
+
+/* --- Адаптив для планшетов и телефонов --- */
+@media (max-width: 900px) {
+  .about-container {
+    grid-template-columns: 1fr; /* Одна колонка */
+    gap: 30px;
+  }
+  
+  .about-image-wrapper {
+    min-height: 300px; /* Уменьшаем высоту картинки на мобильных */
+    order: -1; /* Картинка ставится сверху */
+  }
+  
+  .about-content h2 {
+    font-size: 26px;
+  }
+}
+
+.site-header__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Разносит логотип влево, а всё остальное вправо */
+  flex-wrap: wrap;                /* Разрешает перенос на новую строку, если не влезает */
+  gap: 15px;                      /* Отступ между элементами */
+}
+
+/* Чтобы логотип не сжимался */
+.logo {
+  margin-right: auto;             /* Это прижимает всё остальное вправо */
+}
+
+.site-header {
+  background-color: var(--color-surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.site-header__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-lg);
+  
+  /* Используем Grid для точного позиционирования */
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* Логотип | Меню | Иконки */
+  grid-template-areas: 
+    "logo nav icons";
+  align-items: center;
+  gap: 20px;
+}
+
+/* Распределяем элементы по зонам */
+.logo {
+  grid-area: logo;
+}
+
+.site-nav {
+  grid-area: nav;
+  /* Чтобы меню было по центру, а не прилипало к логотипу */
+  display: flex;
+  justify-content: center; 
+}
+
+.header-icons {
+  grid-area: icons;
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Расстояние между луной и сердечком */
+}
+
+/* Убираем лишние отступы, которые могут ломать сетку */
+.site-nav__list {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.wishlist-link {
+  text-decoration: none;
+  font-size: 20px;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.site-header__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-lg);
+  
+  display: grid;
+  /* Две колонки: первая (лого+иконки) по размеру контента, вторая (меню) занимает всё остальное */
+  grid-template-columns: auto 1fr; 
+  align-items: center; /* Выравниваем по центру по вертикали */
+  gap: 30px;
+}
+
+/* Левая колонка: Логотип + Иконки */
+.header-left {
+  display: flex;
+  flex-direction: column; /* Ставим логотип и иконки друг под другом */
+  align-items: flex-start; /* Прижимаем к левому краю */
+  gap: 10px; /* Расстояние между логотипом и иконками */
+}
+
+/* Иконки (луна и сердечко) */
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Расстояние между луной и сердечком */
+}
+
+/* Меню (ставим по центру) */
+.site-nav {
+  display: flex;
+  justify-content: center; /* Центрируем меню в отведенной ему колонке */
+}
+
+.site-nav__list {
+  margin: 0;
+  display: flex;
+  gap: 8px; /* Расстояние между пунктами меню */
+  padding: 0;
+  list-style: none;
+}
+
+/* Убираем лишние отступы у кнопки темы и сердечка */
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.wishlist-link {
+  text-decoration: none;
+  font-size: 20px;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

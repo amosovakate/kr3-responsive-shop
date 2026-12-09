@@ -15,7 +15,9 @@
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-            <a class="site-header__logo" href="index.html">ShopProject</a>
+                <div class="logo">
+                    <span class="logo-icon">✦</span> Shoply
+                </div>
             <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">
             🌙
             </button>
@@ -38,15 +40,6 @@
                 <li class="site-nav__item">
                     <a class="site-nav__link" href="contacts.html">Контакты</a>
                 </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
-                </li> 
                 </ul>
             </nav>
         </div>
@@ -250,11 +243,67 @@
 
 
   
-        <footer id="contacts">
-            <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-            <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-        </footer>
+    <footer class="site-footer">
+    <div class="footer-container">
+        
 
+        <!-- Колонка 1: Слева (Логотип и описание) -->
+        <div class="footer-col"> <!-- Убрали класс footer-card -->
+        <div class="logo">
+            <span class="logo-icon">✦</span> Shoply
+        </div>
+        <p class="description">
+            Маркетплейс с широким выбором товаров по лучшим ценам. Проверенные продавцы, удобная доставка и безопасные платежи. Всё для вашего комфортного шопинга в одном месте.
+        </p>
+        </div>
+
+        <!-- Колонка 2: Навигация (По центру) -->
+        <div class="footer-col footer-nav">
+        <h3>Навигация</h3>
+        <ul>
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">Каталог</a></li>
+            <li><a href="#">Карточки товаров</a></li>
+            <li><a href="#">Заявка</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+        </div>
+
+        <!-- Колонка 3: Контакты (Справа) -->
+        <div class="footer-col footer-contacts">
+        <h3>Контакты</h3>
+        
+        <div class="contact-item">
+            <span class="icon">📍</span>
+            <span>г. Москва, Большой Златоустинский переулок, 3Ас2</span>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">📞</span>
+            <div>
+            <a href="tel:+79455713962" class="phone">+7 (945) 571-39-62</a>
+            <div class="schedule">Приём звонков: 10:00 – 21:00</div>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@faktura.ru">info@shoply.ru</a>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">✈️</span>
+            <a href="#">Telegram: shoply.tg.com</a>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">Ⓥ</span>
+            <a href="#">Вконтакте: shoply.vk.com</a>
+        </div>
+        </div>
+
+    </div>
+    </footer>
     </main>
     <!-- Модальное окно Избранного -->
     <dialog class="wishlist-dialog" id="wishlist-dialog" aria-labelledby="wishlist-title">
@@ -270,7 +319,7 @@
         </div>
     </div>
     </dialog>
-    <button class="scroll-top" type="button" aria-label="Наверх">↑</button>
+    <button class="scroll-top" type="button" aria-label="Up">Up↑</button>
     <script src="js/scroll-top.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/reveal.js"></script>
