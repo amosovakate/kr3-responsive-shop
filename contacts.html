@@ -16,7 +16,12 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
-
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">
+        🌙
+        </button>
+        <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
+            ❤️ <span id="wishlist-count">0</span>
+        </a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
@@ -82,5 +87,8 @@
   </footer>
   <button class="scroll-top" type="button" aria-label="Наверх">↑</button>
   <script src="js/scroll-top.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/reveal.js"></script>
 </body>
 </html>

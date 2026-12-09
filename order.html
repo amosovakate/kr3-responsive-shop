@@ -16,7 +16,12 @@
     <header class="site-header">
         <div class="site-header__inner">
             <a class="site-header__logo" href="index.html">ShopProject</a>
-
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">
+            🌙
+            </button>
+            <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
+                ❤️ <span id="wishlist-count">0</span>
+            </a>
             <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                 <li class="site-nav__item">
@@ -122,7 +127,33 @@
       </div>
 
     </form>
+      <!-- ... твоя форма заканчивается здесь ... -->
+    </form>
 
+    <!-- Калькулятор доставки -->
+    <div class="delivery-calculator">
+      <h3>Калькулятор доставки</h3>
+      
+      <div class="delivery-option">
+        <label for="delivery-type">Способ доставки:</label>
+        <select id="delivery-type" class="order-form__select">
+          <option value="pickup">Самовывоз (0 руб.)</option>
+          <option value="courier">Курьером (300 руб.)</option>
+          <option value="post">Почтой (200 руб.)</option>
+        </select>
+      </div>
+
+      <div class="delivery-option delivery-option--checkbox">
+        <label>
+          <input type="checkbox" id="delivery-urgent">
+          Срочная доставка (+500 руб.)
+        </label>
+      </div>
+
+      <p class="delivery-total">
+        Итого за доставку: <span id="delivery-price">0</span> руб.
+      </p>
+    </div>
   </div>
 </main>
    
@@ -139,5 +170,9 @@
     <button class="scroll-top" type="button" aria-label="Наверх">↑</button>
     <script src="js/scroll-top.js"></script>
     <script src="js/validation.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/delivery.js"></script>
+    <script src="js/reveal.js"></script>
 </body>
 </html>

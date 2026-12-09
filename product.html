@@ -16,7 +16,12 @@
     <header class="site-header">
         <div class="site-header__inner">
             <a class="site-header__logo" href="index.html">ShopProject</a>
-
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">
+            🌙
+            </button>
+            <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
+                ❤️ <span id="wishlist-count">0</span>
+            </a>
             <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                 <li class="site-nav__item">
@@ -251,8 +256,24 @@
         </footer>
 
     </main>
-
+    <!-- Модальное окно Избранного -->
+    <dialog class="wishlist-dialog" id="wishlist-dialog" aria-labelledby="wishlist-title">
+    <div class="wishlist-dialog__header">
+        <h2 id="wishlist-title">Ваше избранное</h2>
+        <button class="wishlist-dialog__close" id="close-wishlist-btn" type="button" aria-label="Закрыть">×</button>
+    </div>
+    
+    <div class="wishlist-dialog__content">
+        <!-- Сюда JS будет вставлять карточки избранных товаров -->
+        <div id="wishlist-items-container" class="wishlist-items">
+        <p class="wishlist-empty" id="wishlist-empty-msg">В избранном пока пусто.</p>
+        </div>
+    </div>
+    </dialog>
     <button class="scroll-top" type="button" aria-label="Наверх">↑</button>
     <script src="js/scroll-top.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/reveal.js"></script>
+    <script src="js/wishlist.js"></script>
 </body>
 </html>
