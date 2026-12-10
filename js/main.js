@@ -1,52 +1,132 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Находим все кнопки "Заказать" на главной странице
+    // ===============================
+    // 1. Логика добавления в корзину
+    // ===============================
     const orderButtons = document.querySelectorAll('.product-card__button');
 
     if (orderButtons.length > 0) {
         orderButtons.forEach((button) => {
             button.addEventListener('click', (e) => {
-                // Находим карточку товара
                 const card = e.target.closest('.product-card');
                 
                 if (card) {
-                    // Берем данные из карточки
                     const name = card.querySelector('.product-card__title').textContent;
                     const priceText = card.querySelector('.product-card__price').textContent;
-                    const price = parseInt(priceText.replace(/[^\d]/g, '')); // Оставляем только цифры
+                    const price = parseInt(priceText.replace(/[^\d]/g, ''));
                     const imgSrc = card.querySelector('.product-card__image').getAttribute('src');
-                    const img = imgSrc.split('/').pop(); // Получаем только имя файла
+                    const img = imgSrc.split('/').pop();
 
-                    // Получаем текущую корзину из памяти браузера
                     let cart = JSON.parse(localStorage.getItem('shoply-cart')) || [];
-                    
-                    // Добавляем товар
                     cart.push({ name, price, img });
-                    
-                    // Сохраняем обратно
                     localStorage.setItem('shoply-cart', JSON.stringify(cart));
 
-                    // Обновляем счетчик в меню
                     const cartCountSpan = document.getElementById('cart-count');
                     if (cartCountSpan) cartCountSpan.textContent = cart.length;
 
-                    // Показываем красивое уведомление
                     showNotification(`Товар "${name}" добавлен в корзину!`);
                 }
             });
         });
     }
+
+    // ===============================
+    // 2. Логика виджета чата
+    // ===============================
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatWindow = document.getElementById('chat-window');
+    const closeChat = document.getElementById('close-chat');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatBody = document.getElementById('chat-body');
+    const quickReplies = document.getElementById('quick-replies');
+
+    // Если элементов чата нет на странице, выходим
+    if (!chatToggle || !chatWindow) return;
+
+    // Открытие/закрытие чата
+    chatToggle.addEventListener('click', () => {
+        if (chatWindow.style.display === 'none') {
+            chatWindow.style.display = 'flex';
+            chatInput.focus();
+        } else {
+            chatWindow.style.display = 'none';
+        }
+    });
+
+    closeChat.addEventListener('click', () => {
+        chatWindow.style.display = 'none';
+    });
+
+    // Отправка сообщения вручную
+    chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        addMessage(message, 'user');
+        chatInput.value = '';
+        
+        if (quickReplies) quickReplies.style.display = 'none';
+
+        setTimeout(() => {
+            const botReply = getBotReply(message);
+            addMessage(botReply, 'bot');
+        }, 1000);
+    });
+
+    // Обработка быстрых вопросов
+    document.querySelectorAll('.quick-reply-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const question = btn.getAttribute('data-question');
+            addMessage(question, 'user');
+            if (quickReplies) quickReplies.style.display = 'none';
+
+            setTimeout(() => {
+                const botReply = getBotReply(question);
+                addMessage(botReply, 'bot');
+            }, 1000);
+        });
+    });
+
+    // Функция добавления сообщения
+    function addMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `chat-message chat-message--${sender}`;
+        msgDiv.innerHTML = `<p>${text}</p>`;
+        chatBody.appendChild(msgDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // База ответов бота
+    function getBotReply(message) {
+        const lowerMsg = message.toLowerCase();
+        
+        if (lowerMsg.includes('оформить') || lowerMsg.includes('заказ')) {
+            return "Чтобы оформить заказ, добавьте товары в корзину, перейдите в неё и нажмите «Оформить заказ». Затем заполните форму доставки.";
+        } 
+        if (lowerMsg.includes('доставка') || lowerMsg.includes('стоит')) {
+            return "Доставка по Москве — 300 руб. (1-2 дня). Почтой России — 500 руб. (3-7 дней). Также доступен бесплатный самовывоз.";
+        } 
+        if (lowerMsg.includes('скидка') || lowerMsg.includes('акци')) {
+            return "Да! Сейчас действуют скидки на клавиатуру, наушники и системный блок. Ищите товары с красными бейджами в каталоге.";
+        } 
+        if (lowerMsg.includes('связаться') || lowerMsg.includes('телефон') || lowerMsg.includes('контакт')) {
+            return "Наш телефон: +7 (945) 571-39-62. Также можете написать нам в Telegram: shoply.tg.com.";
+        }
+        
+        return "Спасибо за вопрос! Я передал его менеджеру, он скоро свяжется с вами.";
+    }
 });
 
-// Функция для показа всплывающего уведомления
+// Функция для показа всплывающего уведомления (Toast)
 function showNotification(message) {
     const notification = document.createElement('div');
     notification.textContent = message;
     
-    // Стилизуем его
     notification.style.position = 'fixed';
     notification.style.bottom = '20px';
     notification.style.right = '20px';
-    notification.style.backgroundColor = '#168a2f'; // Зеленый цвет успеха
+    notification.style.backgroundColor = '#168a2f';
     notification.style.color = '#ffffff';
     notification.style.padding = '15px 25px';
     notification.style.borderRadius = '8px';
@@ -60,13 +140,11 @@ function showNotification(message) {
 
     document.body.appendChild(notification);
 
-    // Анимация появления
     setTimeout(() => {
         notification.style.opacity = '1';
         notification.style.transform = 'translateY(0)';
     }, 10);
 
-    // Удаляем через 3 секунды
     setTimeout(() => {
         notification.style.opacity = '0';
         notification.style.transform = 'translateY(20px)';

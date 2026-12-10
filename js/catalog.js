@@ -1,53 +1,102 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const productCards = document.querySelectorAll('.product-card');
+    const form = document.getElementById('filters-form');
     const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
-    const priceFromInput = document.getElementById('price-from');
-    const priceToInput = document.getElementById('price-to');
-    const filterForm = document.querySelector('.filters-form');
+    const priceFrom = document.getElementById('price-from');
+    const priceTo = document.getElementById('price-to');
+    const sortSelect = document.getElementById('sort-select');
+    const resetBtn = document.getElementById('reset-filters');
+    
+    // Новые элементы фильтров
+    const inStockCheckbox = document.getElementById('in-stock');
+    const onSaleCheckbox = document.getElementById('on-sale');
+    
+    const productsGrid = document.querySelector('.products-grid');
+    const productCards = Array.from(document.querySelectorAll('.product-card'));
 
-    // Функция фильтрации
-    function filterProducts() {
-        // Получаем выбранные категории
+    function applyFiltersAndSort() {
+        // 1. Категории
         const selectedCategories = Array.from(categoryCheckboxes)
-            .filter(checkbox => checkbox.checked)
-            .map(checkbox => checkbox.value);
+            .filter(cb => cb.checked && cb.value !== 'all')
+            .map(cb => cb.value);
+        const isAllChecked = document.getElementById('cat-all').checked;
 
-        const priceFrom = parseInt(priceFromInput.value) || 0;
-        const priceTo = parseInt(priceToInput.value) || Infinity;
+        // 2. Цена
+        const minPrice = priceFrom.value ? parseInt(priceFrom.value) : 0;
+        const maxPrice = priceTo.value ? parseInt(priceTo.value) : Infinity;
 
-        productCards.forEach(card => {
+        // 3. Наличие и Скидка
+        const onlyInStock = inStockCheckbox.checked;
+        const onlyOnSale = onSaleCheckbox.checked;
+
+        // 4. Фильтрация
+        let visibleCards = productCards.filter(card => {
             const cardCategory = card.getAttribute('data-category');
             const cardPrice = parseInt(card.getAttribute('data-price'));
+            const cardStock = card.getAttribute('data-stock') === 'true';
+            const cardSale = card.getAttribute('data-sale') === 'true';
 
-            // Проверка по категории (если ничего не выбрано, показываем все)
-            const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(cardCategory) || selectedCategories.includes('all');
+            // Категория
+            if (!isAllChecked && selectedCategories.length > 0 && !selectedCategories.includes(cardCategory)) return false;
             
-            // Проверка по цене
-            const priceMatch = cardPrice >= priceFrom && cardPrice <= priceTo;
+            // Цена
+            if (cardPrice < minPrice || cardPrice > maxPrice) return false;
 
-            // Показываем или скрываем карточку
-            if (categoryMatch && priceMatch) {
-                card.style.display = 'flex'; // Возвращаем стандартное отображение
-            } else {
-                card.style.display = 'none';
-            }
+            // Наличие
+            if (onlyInStock && !cardStock) return false;
+
+            // Скидка
+            if (onlyOnSale && !cardSale) return false;
+
+            return true;
+        });
+
+        // 5. Сортировка
+        const sortValue = sortSelect.value;
+        visibleCards.sort((a, b) => {
+            const priceA = parseInt(a.getAttribute('data-price'));
+            const priceB = parseInt(b.getAttribute('data-price'));
+            const titleA = a.querySelector('.product-card__title').textContent.trim();
+            const titleB = b.querySelector('.product-card__title').textContent.trim();
+
+            if (sortValue === 'price-asc') return priceA - priceB;
+            if (sortValue === 'price-desc') return priceB - priceA;
+            if (sortValue === 'name') return titleA.localeCompare(titleB);
+            return 0;
+        });
+
+        // 6. Отображение
+        productCards.forEach(card => card.style.display = 'none');
+        visibleCards.forEach(card => {
+            card.style.display = 'flex'; // У вас карточки flex
+            productsGrid.appendChild(card);
         });
     }
 
-    // Слушаем изменения в чекбоксах
-    categoryCheckboxes.forEach(checkbox => {
-        checkbox.addEventListener('change', filterProducts);
+    // Обработчики событий
+    form.addEventListener('change', (e) => {
+        if (e.target.id === 'cat-all') {
+            categoryCheckboxes.forEach(cb => { if (cb.id !== 'cat-all') cb.checked = false; });
+        } else if (e.target.name === 'category' && e.target.id !== 'cat-all') {
+            document.getElementById('cat-all').checked = false;
+        }
+        applyFiltersAndSort();
     });
 
-    // Слушаем изменения в полях цены (при вводе)
-    if (priceFromInput) priceFromInput.addEventListener('input', filterProducts);
-    if (priceToInput) priceToInput.addEventListener('input', filterProducts);
-
-    // Отменяем перезагрузку страницы при нажатии на кнопку "Применить"
-    if (filterForm) {
-        filterForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            filterProducts();
-        });
+    // Включаем чекбокс "Со скидкой"
+    if (onSaleCheckbox) {
+        onSaleCheckbox.disabled = false; // Разблокируем его
     }
+
+    sortSelect.addEventListener('change', applyFiltersAndSort);
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        applyFiltersAndSort();
+    });
+
+    resetBtn.addEventListener('click', () => {
+        setTimeout(() => applyFiltersAndSort(), 10);
+    });
+
+    applyFiltersAndSort();
 });

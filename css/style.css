@@ -1808,3 +1808,220 @@ body.dark-theme .review-card__date {
   align-items: center;
   gap: 5px;
 }
+.product-card {
+  display: flex;
+  flex-direction: column; /* Элементы друг под другом */
+  height: 100%;           /* Растягиваем на всю высоту ячейки сетки */
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  /* Остальные стили... */
+}
+.product-card__description {
+  margin: 0 0 var(--space-md) 0;
+  font-size: 14px;
+  color: var(--color-muted);
+  flex-grow: 1; /* <--- ЭТО ВАЖНО: заполняет пустоту */
+}
+.product-card__button {
+  margin-top: auto; /* <--- ЭТО ВАЖНО: прижимает кнопку вниз */
+  width: 100%;
+  text-align: center;
+}
+.product-card__image-wrapper {
+  width: 100%;
+  height: 180px; /* Фиксированная высота */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-md);
+  overflow: hidden;
+  /* Фон задается в HTML через style, это нормально */
+}
+.product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* <--- Меняем contain на cover */
+  border-radius: var(--radius-sm); /* Чтобы углы картинки тоже скруглялись */
+}
+/* Стили для бейджа скидки */
+.product-card__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #b00020;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* Чтобы бейдж не перекрывался сердечком избранного */
+.product-card {
+    position: relative; 
+}
+/* ===============================
+   Виджет чата
+   =============================== */
+
+.chat-widget {
+  position: fixed;
+  bottom: 30px;
+  left: 30px; /* Левый нижний угол */
+  z-index: 1000;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Круглая кнопка */
+.chat-widget__toggle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-widget__toggle:hover {
+  transform: scale(1.1);
+  background-color: var(--color-primary-dark);
+}
+
+/* Окно чата */
+.chat-window {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  width: 320px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-window__header {
+  background-color: var(--color-surface);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.chat-window__close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--color-muted);
+  line-height: 1;
+}
+
+.chat-window__close:hover {
+  color: var(--color-danger);
+}
+
+.chat-window__body {
+  padding: 15px;
+  height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #fafafa;
+}
+
+/* Сообщения */
+.chat-message {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.chat-message p {
+  margin: 0;
+}
+
+/* Сообщение от бота */
+.chat-message--bot {
+  background-color: #fff;
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Сообщение от пользователя */
+.chat-message--user {
+  background-color: var(--color-primary);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-window__footer {
+  padding: 10px;
+  border-top: 1px solid var(--color-border);
+  background: #fff;
+}
+
+/* Стили для блока с быстрыми вопросами */
+.chat-quick-replies {
+  padding: 10px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #fafafa;
+  border-top: 1px solid var(--color-border);
+}
+
+.quick-reply-btn {
+  background-color: #fff;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.quick-reply-btn:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 480px) {
+  .chat-window {
+    width: calc(100vw - 60px);
+    left: 0;
+  }
+}
