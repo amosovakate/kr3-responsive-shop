@@ -37,6 +37,9 @@
                     <a class="site-nav__link" href="index.html">Главная</a>
                 </li>
                 <li class="site-nav__item">
+                    <a class="site-nav__link" href="about.html">О нас</a>
+                </li>
+                <li class="site-nav__item">
                     <a class="site-nav__link" href="catalog.html">Каталог</a>
                 </li>
                 <li class="site-nav__item">
@@ -44,6 +47,9 @@
                 </li>
                 <li class="site-nav__item">
                     <a class="site-nav__link" href="contacts.html">Контакты</a>
+                </li>
+                <li class="site-nav__item">
+                    <a class="site-nav__link" href="delivery.html">Доставка</a>
                 </li>
                 <li class="site-nav__item">
                     <a class="site-nav__link site-nav__link--active" href="cart.html">Корзина 🛒</a>
@@ -185,9 +191,11 @@
                     <p style="color: var(--color-muted); font-size: 14px; margin-bottom: 20px;">
                         Введите код, чтобы получить скидку на этот заказ.
                     </p>
-                    <div style="display: flex; gap: 10px;">
-                        <input type="text" placeholder="Введите код" style="flex-grow: 1; padding: 10px 15px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px;">
-                        <button class="button button--primary" type="button" style="padding: 10px 20px;">Применить</button>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <input type="text" id="promo-input" placeholder="Введите код" style="flex-grow: 1; padding: 10px 15px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px;">
+                        <button class="button button--primary" type="button" id="apply-promo" style="padding: 10px 20px;">Применить</button>
+                        <!-- Кнопка Отмены (скрыта по умолчанию) -->
+                        <button class="button button--secondary" type="button" id="cancel-promo" style="padding: 10px 20px; display: none; color: var(--color-danger); border-color: var(--color-danger);">Отменить</button>
                     </div>
                 </div>
 
@@ -294,18 +302,23 @@
         </div>
 
     </div>
+        <!-- Блок с копирайтом -->
+    <div style="text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid #ddd; color: #888; font-size: 14px;">
+        © 2026 Shoply. Все права защищены.
+    </div>
     </footer>
     </main>
 
     <button class="scroll-top" type="button" aria-label="Up">Up↑</button>
     <!-- Модальное окно Избранного -->
     <dialog class="wishlist-dialog" id="wishlist-dialog" aria-labelledby="wishlist-title">
-    <div class="wishlist-dialog__header">
-        <h2 id="wishlist-title">Ваше избранное</h2>
-        <button class="wishlist-dialog__close" id="close-wishlist-btn" type="button" aria-label="Закрыть">×</button>
-    </div>
-    
-    <script src="js/main.js"></script>
+        <div class="wishlist-dialog__header">
+            <h2 id="wishlist-title">Ваше избранное</h2>
+            <button class="wishlist-dialog__close" id="close-wishlist-btn" type="button" aria-label="Закрыть">×</button>
+        </div>
+    </dialog>
+
+    <!-- main.js уже подключен в head, здесь дублировать не нужно -->
     <script src="js/cart-page.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/scroll-top.js"></script>

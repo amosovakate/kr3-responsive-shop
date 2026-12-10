@@ -35,6 +35,9 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html">Главная</a>
           </li>
+                <li class="site-nav__item">
+                    <a class="site-nav__link" href="about.html">О нас</a>
+                </li>
           <li class="site-nav__item">
             <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
           </li>
@@ -44,6 +47,9 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
           </li>
+                <li class="site-nav__item">
+                    <a class="site-nav__link" href="delivery.html">Доставка</a>
+                </li>
             <li class="site-nav__item">
                 <a class="site-nav__link" href="cart.html">Корзина 🛒</a>
             </li>
@@ -118,7 +124,7 @@
                         Только в наличии
                     </label>
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--color-muted);">
-                        <input type="checkbox" id="on-sale" name="on-sale">
+                        <input type="checkbox" id="on-sale" name="on-sale" disabled>
                         Со скидкой
                     </label>
                 </fieldset>
@@ -140,7 +146,14 @@
         <section class="catalog-products">
           <h2>Список товаров</h2>
 
-            <div class="products-grid">
+          <!-- ПОИСК ПРЯМО НАД ТОВАРАМИ -->
+          <div class="search-box" style="max-width: 400px; margin-bottom: 20px; display: flex; align-items: center; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 20px; padding: 4px 8px 4px 15px;">
+              <input type="text" id="search-input" placeholder="Поиск по товарам..." aria-label="Поиск по сайту" style="flex-grow: 1; border: none; background: transparent; outline: none; font-size: 14px; padding: 5px 0;">
+              <button type="button" id="search-btn" aria-label="Найти" style="background: none; border: none; cursor: pointer; font-size: 16px; color: var(--color-muted);">🔍</button>
+          </div>
+
+          <div class="products-grid">
+            <!-- ... ваши карточки товаров ... -->
                         
                 <!-- Товар 1: Клавиатура (В наличии, СО СКИДКОЙ) -->
                 <article class="product-card" data-category="popular" data-price="3500" data-stock="true" data-sale="true">
@@ -387,6 +400,10 @@
         </div>
 
     </div>
+        <!-- Блок с копирайтом -->
+    <div style="text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid #ddd; color: #888; font-size: 14px;">
+        © 2026 Shoply. Все права защищены.
+    </div>
     </footer>
   
   <button class="scroll-top" type="button" aria-label="Up">Up↑</button>
@@ -410,5 +427,6 @@
   <script src="js/theme.js"></script>
   <script src="js/wishlist.js"></script>
   <script src="js/reveal.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

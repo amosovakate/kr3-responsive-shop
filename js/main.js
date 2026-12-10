@@ -11,8 +11,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 
                 if (card) {
                     const name = card.querySelector('.product-card__title').textContent;
-                    const priceText = card.querySelector('.product-card__price').textContent;
-                    const price = parseInt(priceText.replace(/[^\d]/g, ''));
+                    // Берем блок с ценой
+                    const priceBlock = card.querySelector('.product-card__price');
+                    let price = 0;
+
+                    // Если внутри блока есть тег span (зачеркнутая старая цена), берем текст после него
+                    // Иначе берем весь текст
+                    if (priceBlock.querySelector('span')) {
+                        // Берем текст, который идет после <span> (актуальная цена)
+                        price = parseInt(priceBlock.lastChild.textContent.replace(/[^\d]/g, ''));
+                    } else {
+                        // Если скидки нет, берем весь текст
+                        price = parseInt(priceBlock.textContent.replace(/[^\d]/g, ''));
+                    }
                     const imgSrc = card.querySelector('.product-card__image').getAttribute('src');
                     const img = imgSrc.split('/').pop();
 
@@ -153,3 +164,60 @@ function showNotification(message) {
         }, 300);
     }, 3000);
 }
+// ===============================
+// Логика поиска по сайту
+// ===============================
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const productsGrid = document.querySelector('.products-grid');
+    
+    if (!searchInput || !productsGrid) return;
+
+    function filterProducts(query) {
+        const cards = productsGrid.querySelectorAll('.product-card');
+        const lowerQuery = query.toLowerCase().trim();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const title = card.querySelector('.product-card__title').textContent.toLowerCase();
+            const desc = card.querySelector('.product-card__description') ? card.querySelector('.product-card__description').textContent.toLowerCase() : '';
+            
+            if (title.includes(lowerQuery) || desc.includes(lowerQuery)) {
+                card.style.display = ''; // Показываем
+                visibleCount++;
+            } else {
+                card.style.display = 'none'; // Скрываем
+            }
+        });
+
+        const oldMsg = document.querySelector('.no-results-message');
+        if (oldMsg) oldMsg.remove();
+
+        if (visibleCount === 0) {
+            const msg = document.createElement('p');
+            msg.className = 'no-results-message';
+            msg.textContent = `По запросу "${query}" ничего не найдено.`;
+            productsGrid.appendChild(msg);
+        }
+    }
+
+    let debounceTimer;
+    searchInput.addEventListener('input', (e) => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            filterProducts(e.target.value);
+        }, 300);
+    });
+
+    if (searchBtn) {
+        searchBtn.addEventListener('click', () => filterProducts(searchInput.value));
+    }
+
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            filterProducts(searchInput.value);
+        }
+    });
+});

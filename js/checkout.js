@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('checkout-form');
 
     let cart = JSON.parse(localStorage.getItem('shoply-cart')) || [];
+    // Получаем скидку из памяти
+    let discountPercent = parseInt(localStorage.getItem('shoply-discount')) || 0;
     let deliveryCost = 0; 
 
     if (cart.length === 0) {
@@ -17,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
             itemRow.style.justifyContent = 'space-between';
             itemRow.style.alignItems = 'center';
             itemRow.style.fontSize = '14px';
+            itemRow.style.marginBottom = '10px';
             
             itemRow.innerHTML = `
                 <div style="display: flex; align-items: center; gap: 10px;">
@@ -30,17 +33,24 @@ document.addEventListener('DOMContentLoaded', () => {
             checkoutItemsContainer.appendChild(itemRow);
         });
 
+        // Считаем итог
         const itemsTotal = cart.reduce((sum, item) => sum + item.price, 0);
-        const finalTotal = itemsTotal + deliveryCost;
+        
+        // Считаем скидку
+        const discountAmount = Math.round(itemsTotal * (discountPercent / 100));
+        const finalTotal = itemsTotal - discountAmount + deliveryCost;
+        
         totalEl.textContent = finalTotal;
         
-        if (deliveryCost === 0) {
-            deliveryCostEl.textContent = 'Самовывоз (0 руб.)';
+        // Если скидка есть, показываем её в блоке доставки
+        if (discountAmount > 0) {
+            deliveryCostEl.innerHTML = `Самовывоз (0 руб.)<br><span style="color: var(--color-success); font-size: 12px;">Скидка по промокоду: -${discountAmount} руб.</span>`;
         } else {
-            deliveryCostEl.textContent = `Курьер (+${deliveryCost} руб.)`;
+            deliveryCostEl.textContent = 'Самовывоз (0 руб.)';
         }
     }
 
+    // Валидация формы и оформление
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         
@@ -84,7 +94,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (isValid) {
+            // Очищаем корзину и скидку
             localStorage.removeItem('shoply-cart');
+            localStorage.removeItem('shoply-discount'); // <--- ВАЖНО: очищаем скидку после заказа
+            
             showOrderSuccess();
             
             setTimeout(() => {
@@ -94,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Функция для красивого уведомления
+// Функция для красивого уведомления (оставляем без изменений)
 function showOrderSuccess() {
     const overlay = document.createElement('div');
     overlay.style.position = 'fixed';
@@ -141,7 +154,6 @@ function showOrderSuccess() {
     }, 10);
 }
 
-// Добавляем CSS-анимацию для полоски прогресса
 const style = document.createElement('style');
 style.textContent = `
     @keyframes progress {

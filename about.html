@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Учебный интернет-магазин">
+  <meta property="og:description" content="Учебный frontend-проект интернет-магазина.">
+  <meta property="og:image" content="https://amosovakate.github.io/kr1-html-css-shop/images/preview.png">
+
+  <title>Каталог товаров — Учебный интернет-магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css"> 
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+
+            <!-- ЛЕВАЯ КОЛОНКА: Логотип и иконки под ним -->
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">✦</span> Shoply
+                </div>
+                <div class="header-icons">
+                    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+                    <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
+                        ❤️ <span id="wishlist-count">0</span>
+                    </a>
+                </div>
+            </div>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="about.html">О нас</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="product.html">Карточки товаров</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина 🛒</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="checkout.html">Заказы</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="delivery.html">Доставка</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 20px; padding-bottom: 80px;">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки" style="margin-bottom: 20px;">
+            <a href="index.html" class="breadcrumbs__link">Главная</a>
+            <span class="breadcrumbs__current">О нас</span>
+        </nav>
+
+        <h1 style="margin-bottom: 30px;">О компании Shoply</h1>
+
+        <!-- Блок с миссией и картинкой -->
+        <section class="section" style="margin-bottom: 50px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+                <div class="about-image-wrapper" style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); min-height: 350px; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                    <!-- Заглушка, если нет фото. Замените на свою -->
+                    <span style="font-size: 100px;">🏢</span>
+                </div>
+                <div>
+                    <h2 style="margin-top: 0;">Наша миссия — делать покупки простыми</h2>
+                    <p style="color: var(--color-muted); line-height: 1.8; font-size: 16px;">
+                        Мы создали Shoply, чтобы вы могли находить качественные товары по честным ценам без лишних сложностей. 
+                        Мы верим, что онлайн-шопинг должен приносить радость, а не стресс.
+                    </p>
+                    <p style="color: var(--color-muted); line-height: 1.8; font-size: 16px;">
+                        Наша команда тщательно отбирает каждого продавца и проверяет каждую партию товара. 
+                        Мы гордимся тем, что тысячи клиентов возвращаются к нам снова и снова.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок с цифрами (статистика) -->
+        <section class="section" style="margin-bottom: 50px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
+                <div style="background: var(--color-surface); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                    <div style="font-size: 36px; font-weight: bold; color: var(--color-primary); margin-bottom: 10px;">5+</div>
+                    <div style="color: var(--color-muted); font-size: 14px;">Лет на рынке</div>
+                </div>
+                <div style="background: var(--color-surface); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                    <div style="font-size: 36px; font-weight: bold; color: var(--color-primary); margin-bottom: 10px;">10 000+</div>
+                    <div style="color: var(--color-muted); font-size: 14px;">Довольных клиентов</div>
+                </div>
+                <div style="background: var(--color-surface); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                    <div style="font-size: 36px; font-weight: bold; color: var(--color-primary); margin-bottom: 10px;">12</div>
+                    <div style="color: var(--color-muted); font-size: 14px;">Категорий товаров</div>
+                </div>
+                <div style="background: var(--color-surface); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                    <div style="font-size: 36px; font-weight: bold; color: var(--color-primary); margin-bottom: 10px;">24/7</div>
+                    <div style="color: var(--color-muted); font-size: 14px;">Поддержка</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок с преимуществами -->
+        <section class="section" style="margin-bottom: 50px;">
+            <h2 style="text-align: center; margin-bottom: 40px;">Почему выбирают нас</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 50px; margin-bottom: 15px;">🛡️</div>
+                    <h3 style="margin-bottom: 10px;">Только проверенные продавцы</h3>
+                    <p style="color: var(--color-muted); font-size: 14px; line-height: 1.6;">Каждый продавец проходит модерацию, чтобы вы получали только качественный товар.</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 50px; margin-bottom: 15px;">🚚</div>
+                    <h3 style="margin-bottom: 10px;">Быстрая доставка</h3>
+                    <p style="color: var(--color-muted); font-size: 14px; line-height: 1.6;">Отправляем заказы в день оплаты и отслеживаем каждый шаг до вашей двери.</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 50px; margin-bottom: 15px;">💬</div>
+                    <h3 style="margin-bottom: 10px;">Поддержка 24/7</h3>
+                    <p style="color: var(--color-muted); font-size: 14px; line-height: 1.6;">Наши менеджеры всегда на связи и готовы помочь с выбором или возвратом.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Призыв к действию -->
+        <section style="text-align: center; padding: 50px; background: var(--color-surface-accent); border-radius: var(--radius-lg);">
+            <h2 style="margin-top: 0;">Готовы сделать заказ?</h2>
+            <p style="color: var(--color-muted); margin-bottom: 25px; font-size: 18px;">Переходите в каталог и выбирайте то, что вам по душе.</p>
+            <a href="catalog.html" class="button button--primary" style="padding: 15px 40px; font-size: 18px;">Перейти в каталог</a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+        
+
+        <!-- Колонка 1: Слева (Логотип и описание) -->
+        <div class="footer-col"> <!-- Убрали класс footer-card -->
+        <div class="logo">
+            <span class="logo-icon">✦</span> Shoply
+        </div>
+        <p class="description">
+            Маркетплейс с широким выбором товаров по лучшим ценам. Проверенные продавцы, удобная доставка и безопасные платежи. Всё для вашего комфортного шопинга в одном месте.
+        </p>
+        </div>
+
+        <!-- Колонка 2: Навигация (По центру) -->
+        <div class="footer-col footer-nav">
+        <h3>Навигация</h3>
+        <ul>
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">Каталог</a></li>
+            <li><a href="#">Карточки товаров</a></li>
+            <li><a href="#">Заявка</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+        </div>
+
+        <!-- Колонка 3: Контакты (Справа) -->
+        <div class="footer-col footer-contacts">
+        <h3>Контакты</h3>
+        
+        <div class="contact-item">
+            <span class="icon">📍</span>
+            <span>г. Москва, Большой Златоустинский переулок, 3Ас2</span>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">📞</span>
+            <div>
+            <a href="tel:+79455713962" class="phone">+7 (945) 571-39-62</a>
+            <div class="schedule">Приём звонков: 10:00 – 21:00</div>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@faktura.ru">info@shoply.ru</a>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">✈️</span>
+            <a href="#">Telegram: shoply.tg.com</a>
+        </div>
+
+        <div class="contact-item">
+            <span class="icon">Ⓥ</span>
+            <a href="#">Вконтакте: shoply.vk.com</a>
+        </div>
+        </div>
+
+    </div>
+        <!-- Блок с копирайтом -->
+    <div style="text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid #ddd; color: #888; font-size: 14px;">
+        © 2026 Shoply. Все права защищены.
+    </div>
+    </footer>
+</body>
+</html>

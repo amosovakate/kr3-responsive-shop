@@ -2025,3 +2025,61 @@ body.dark-theme .review-card__date {
     left: 0;
   }
 }
+/* ===============================
+   Поиск по сайту
+   =============================== */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 4px 8px 4px 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-right: 10px;
+}
+
+.search-box:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 87, 184, 0.1);
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: var(--color-text);
+  width: 150px; /* Ширина поля */
+  padding: 5px 0;
+}
+
+.search-box input::placeholder {
+  color: var(--color-muted);
+}
+
+.search-box button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+  color: var(--color-muted);
+  transition: color 0.2s;
+}
+
+.search-box button:hover {
+  color: var(--color-primary);
+}
+
+/* Сообщение "Ничего не найдено" */
+.no-results-message {
+  text-align: center;
+  padding: 40px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  color: var(--color-muted);
+  font-size: 18px;
+  margin-top: 20px;
+}
