@@ -11,7 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentProduct = null;
 
-    const productData = {
+    // База характеристик (оставляем вашу)
+const productData = {
         "Клавиатура": { specs: "<strong>Тип:</strong> Механическая<br><strong>Подсветка:</strong> RGB<br><strong>Переключатели:</strong> Red Switch<br><strong>Подключение:</strong> USB Type-C<br><strong>Гарантия:</strong> 12 месяцев" },
         "Мышка": { specs: "<strong>Тип:</strong> Беспроводная<br><strong>Сенсор:</strong> Оптический 16000 DPI<br><strong>Питание:</strong> 2 батарейки AAA<br><strong>Кнопки:</strong> 6 программируемых<br><strong>Гарантия:</strong> 12 месяцев" },
         "Зарядное устройство для ноутбука": { specs: "<strong>Мощность:</strong> 65 Вт<br><strong>Разъем:</strong> USB-C<br><strong>Защита:</strong> От перегрева<br><strong>Вес:</strong> 200 г<br><strong>Гарантия:</strong> 6 месяцев" },
@@ -26,47 +27,52 @@ document.addEventListener('DOMContentLoaded', () => {
         "Подставка для ноутбука": { specs: "<strong>Материал:</strong> Алюминий<br><strong>Макс. диагональ:</strong> До 17 дюймов<br><strong>Регулировка:</strong> 6 уровней наклона<br><strong>Вес:</strong> 700 г<br><strong>Гарантия:</strong> 6 месяцев" },
     };
 
-    const productButtons = document.querySelectorAll('.product-row__footer .button');
+    // Ищем кнопки "Подробнее" (мы дали им класс open-detail-btn)
+    const detailButtons = document.querySelectorAll('.open-detail-btn');
 
-    productButtons.forEach(btn => {
+    detailButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
-            const row = e.target.closest('.product-row');
+            // Находим карточку товара
+            const card = e.target.closest('.product-card');
             
-            const nameEl = row.querySelector('.product-row__title');
-            const descTextEl = row.querySelector('.product-row__desc');
-            const priceTextEl = row.querySelector('.product-row__price');
-            // Ищем картинку внутри карточки
-            const imgEl = row.querySelector('.product-row__image img'); 
+            // Собираем данные
+            const name = card.querySelector('.product-card__title').textContent.trim();
+            const desc = card.querySelector('.product-card__description').textContent;
+            // Берем блок с ценой
+            const priceBlock = card.querySelector('.product-card__price');
+            let priceText = '';
 
-            if (!nameEl || !priceTextEl) return;
-
-            const name = nameEl.textContent.trim();
-            const desc = descTextEl ? descTextEl.textContent : "Описание отсутствует";
-            const priceText = priceTextEl.textContent;
+            // Если внутри блока есть тег span (зачеркнутая старая цена), берем текст после него
+            if (priceBlock.querySelector('span')) {
+                priceText = priceBlock.lastChild.textContent.trim();
+            } else {
+                priceText = priceBlock.textContent.trim();
+            }
             
-            // Берем путь к картинке. Если вдруг её нет, ставим pic1.png (или любую дефолтную)
+            // Картинка
+            const imgEl = card.querySelector('.product-card__image');
             const imgSrc = imgEl ? imgEl.getAttribute('src') : 'images/pic1.png';
 
-            // Сохраняем товар для корзины
+            // Сохраняем для корзины
             currentProduct = {
                 name: name,
-                price: parseInt(priceText.replace(/[^\d]/g, '')),
-                img: imgSrc.split('/').pop() // Получаем "pic1.png"
+                price: parseInt(priceText.replace(/[^\d]/g, '')), // Берем последние 4 цифры (актуальную цену)
+                img: imgSrc.split('/').pop()
             };
 
+            // Заполняем окно
             titleEl.textContent = name;
             descEl.textContent = desc;
             priceEl.textContent = priceText;
             
+            // Характеристики (если есть в базе)
             if (productData[name]) {
                 specsEl.innerHTML = productData[name].specs;
             } else {
                 specsEl.innerHTML = "<em>Характеристики уточняются.</em>";
             }
 
-            // Отображаем картинку в модалке
             imageWrapper.innerHTML = `<img src="${imgSrc}" alt="${name}" style="max-height: 180px; max-width: 100%; object-fit: contain;">`;
-            // Фон модалки делаем светлым
             imageWrapper.style.backgroundColor = "#f4f4f4";
 
             addToCartBtn.textContent = 'Добавить в корзину';
@@ -102,3 +108,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+

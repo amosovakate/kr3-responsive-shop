@@ -15,50 +15,48 @@
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-
-        <!-- ЛЕВАЯ КОЛОНКА: Логотип и иконки под ним -->
-        <div class="header-left">
+            
+            <!-- ЛЕВАЯ ЧАСТЬ: Логотип -->
             <div class="logo">
                 <span class="logo-icon">✦</span> Shoply
             </div>
-            <div class="header-icons">
-                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-                <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
-                    ❤️ <span id="wishlist-count">0</span>
-                </a>
-            </div>
-        </div>
 
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">Главная</a>
-          </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="about.html">О нас</a>
-                </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-              <a class="site-nav__link" href="product.html">Карточки товаров</a>   
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a>
-          </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="delivery.html">Доставка</a>
-                </li>
-            <li class="site-nav__item">
-                <a class="site-nav__link" href="cart.html">Корзина 🛒</a>
-            </li>
-            <li class="site-nav__item">
-                <a class="site-nav__link" href="checkout.html">Заказы</a>
-            </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+            <!-- ПРАВАЯ (ЦЕНТРАЛЬНАЯ) ЧАСТЬ: Меню -->
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="index.html">Главная</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="catalog.html">Каталог</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="about.html">О нас</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a>
+                    </li>
+
+                    <!-- ИКОНКА ТЕМЫ (Луна) -->
+                    <li class="site-nav__item">
+                        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему" style="background: none; border: none; font-size: 24px; cursor: pointer; padding: 0;">🌙</button>
+                    </li>
+                    <!-- ИКОНКА ИЗБРАННОГО (Сердечко) -->
+                    <li class="site-nav__item">
+                        <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное" style="font-size: 20px;">
+                            ❤️ <span id="wishlist-count">0</span>
+                        </a>
+                    </li>
+
+                    <!-- ИКОНКА КОРЗИНЫ (Идет после избранного и темы) -->
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="cart.html">🛒</a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
 
   <main>
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -117,10 +115,12 @@
         <h3>Навигация</h3>
         <ul>
             <li><a href="#">Главная</a></li>
+            <li><a href="#">О нас</a></li>
             <li><a href="#">Каталог</a></li>
             <li><a href="#">Карточки товаров</a></li>
-            <li><a href="#">Заявка</a></li>
             <li><a href="#">Контакты</a></li>
+            <li><a href="#"></a>Корзина</li>
+            <li><a href="#"></a>Заказы</li>
         </ul>
         </div>
 

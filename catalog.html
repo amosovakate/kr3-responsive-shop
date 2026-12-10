@@ -16,50 +16,48 @@
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-
-            <!-- ЛЕВАЯ КОЛОНКА: Логотип и иконки под ним -->
-            <div class="header-left">
-                <div class="logo">
-                    <span class="logo-icon">✦</span> Shoply
-                </div>
-                <div class="header-icons">
-                    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-                    <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
-                        ❤️ <span id="wishlist-count">0</span>
-                    </a>
-                </div>
+            
+            <!-- ЛЕВАЯ ЧАСТЬ: Логотип -->
+            <div class="logo">
+                <span class="logo-icon">✦</span> Shoply
             </div>
 
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">Главная</a>
-          </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="about.html">О нас</a>
-                </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-              <a class="site-nav__link" href="product.html">Карточки товаров</a>   
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="delivery.html">Доставка</a>
-                </li>
-            <li class="site-nav__item">
-                <a class="site-nav__link" href="cart.html">Корзина 🛒</a>
-            </li>
-            <li class="site-nav__item">
-                <a class="site-nav__link" href="checkout.html">Заказы</a>
-            </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+            <!-- ПРАВАЯ (ЦЕНТРАЛЬНАЯ) ЧАСТЬ: Меню -->
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="index.html">Главная</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="about.html">О нас</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="contacts.html">Контакты</a>
+                    </li>
+
+                    <!-- ИКОНКА ТЕМЫ (Луна) -->
+                    <li class="site-nav__item">
+                        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему" style="background: none; border: none; font-size: 24px; cursor: pointer; padding: 0;">🌙</button>
+                    </li>
+                    <!-- ИКОНКА ИЗБРАННОГО (Сердечко) -->
+                    <li class="site-nav__item">
+                        <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное" style="font-size: 20px;">
+                            ❤️ <span id="wishlist-count">0</span>
+                        </a>
+                    </li>
+
+                    <!-- ИКОНКА КОРЗИНЫ (Идет после избранного и темы) -->
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="cart.html">🛒</a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
 
   <main>
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -153,8 +151,7 @@
           </div>
 
           <div class="products-grid">
-            <!-- ... ваши карточки товаров ... -->
-                        
+            
                 <!-- Товар 1: Клавиатура (В наличии, СО СКИДКОЙ) -->
                 <article class="product-card" data-category="popular" data-price="3500" data-stock="true" data-sale="true">
                     <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-12%</div>
@@ -168,8 +165,9 @@
                         <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">4000 руб.</span>
                         3500 руб.
                     </p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Клавиатура">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Клавиатура">Подробнее</button>
                     </div>
                 </article>
 
@@ -182,8 +180,9 @@
                     <h3 class="product-card__title">Мышка</h3>
                     <p class="product-card__description">Беспроводная оптическая мышь с регулировкой чувствительности. Эргономичный корпус.</p>
                     <p class="product-card__price">Цена: 1200 руб.</p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html" style="background: #ccc; pointer-events: none; cursor: not-allowed; color: #666;">Нет в наличии</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Мышка">Подробнее</button>
                     </div>
                 </article>
 
@@ -196,8 +195,9 @@
                     <h3 class="product-card__title">Зарядное устройство</h3>
                     <p class="product-card__description">Компактный блок питания 65 Вт с защитой от перегрева. Подходит для большинства ноутбуков.</p>
                     <p class="product-card__price">Цена: 2800 руб.</p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Зарядное устройство">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Зарядное устройство">Подробнее</button>
                     </div>
                 </article>
 
@@ -214,8 +214,9 @@
                         <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">3800 руб.</span>
                         3200 руб.
                     </p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Наушники">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Наушники">Подробнее</button>
                     </div>
                 </article>
 
@@ -228,8 +229,9 @@
                     <h3 class="product-card__title">Веб-камера Full HD</h3>
                     <p class="product-card__description">Веб-камера с разрешением 1080p и встроенным микрофоном. Идеальна для онлайн-занятий и видеозвонков.</p>
                     <p class="product-card__price">Цена: 2400 руб.</p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html" style="background: #ccc; pointer-events: none; cursor: not-allowed; color: #666;">Нет в наличии</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Веб-камера">Подробнее</button>
                     </div>
                 </article>
 
@@ -242,8 +244,9 @@
                     <h3 class="product-card__title">Коврик для мыши</h3>
                     <p class="product-card__description">Большой тканевый коврик с прошитыми краями. Не скользит и защищает стол от царапин.</p>
                     <p class="product-card__price">Цена: 600 руб.</p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Коврик для мыши">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Коврик для мыши">Подробнее</button>
                     </div>
                 </article>
 
@@ -251,13 +254,14 @@
                 <article class="product-card" data-category="new" data-price="12500" data-stock="true" data-sale="false">
                     <button class="wishlist-btn" type="button" data-id="Монитор" aria-label="В избранное">🤍</button>
                     <div class="product-card__image-wrapper" style="background-color: #f0f4c3;">
-                        <img src="images/pic77.png" alt="Монитор" class="product-card__image">
+                        <img src="images/pic7.png" alt="Монитор" class="product-card__image">
                     </div>
                     <h3 class="product-card__title">Монитор 24"</h3>
                     <p class="product-card__description">IPS-монитор с частотой 75 Гц. Яркие цвета и широкие углы обзора для работы и развлечений.</p>
                     <p class="product-card__price">Цена: 12500 руб.</p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Монитор">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Монитор">Подробнее</button>
                     </div>
                 </article>
 
@@ -274,8 +278,9 @@
                         <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">50000 руб.</span>
                         45000 руб.
                     </p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Системный блок">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Системный блок">Подробнее</button>
                     </div>
                 </article>
 
@@ -288,8 +293,9 @@
                     <h3 class="product-card__title">Wi-Fi Роутер</h3>
                     <p class="product-card__description">Двухдиапазонный роутер с поддержкой Wi-Fi 6. Стабильный сигнал по всему дому.</p>
                     <p class="product-card__price">Цена: 4500 руб.</p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Роутер">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Роутер">Подробнее</button>
                     </div>
                 </article>
 
@@ -302,8 +308,9 @@
                     <h3 class="product-card__title">Акустические колонки</h3>
                     <p class="product-card__description">Компьютерные колонки 2.0 с чистым звуком и регулятором громкости.</p>
                     <p class="product-card__price">Цена: 2100 руб.</p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Колонки">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Колонки">Подробнее</button>
                     </div>
                 </article>
 
@@ -316,8 +323,9 @@
                     <h3 class="product-card__title">USB Микрофон</h3>
                     <p class="product-card__description">Конденсаторный микрофон для стримов, записи видео и онлайн-встреч.</p>
                     <p class="product-card__price">Цена: 5300 руб.</p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Микрофон">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Микрофон">Подробнее</button>
                     </div>
                 </article>
 
@@ -330,8 +338,9 @@
                     <h3 class="product-card__title">Подставка для ноутбука</h3>
                     <p class="product-card__description">Алюминиевая подставка с регулировкой угла наклона. Улучшает охлаждение.</p>
                     <p class="product-card__price">Цена: 1800 руб.</p>
-                    <div class="product-card__actions">
-                        <a class="button button--primary product-card__link" href="product.html">Подробнее</a>
+                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                        <button class="button button--primary product-card__button" type="button" data-product="Подставка для ноутбука">В корзину</button>
+                        <button class="button button--secondary open-detail-btn" type="button" data-product="Подставка для ноутбука">Подробнее</button>
                     </div>
                 </article>
 
@@ -359,10 +368,12 @@
         <h3>Навигация</h3>
         <ul>
             <li><a href="#">Главная</a></li>
+            <li><a href="#">О нас</a></li>
             <li><a href="#">Каталог</a></li>
             <li><a href="#">Карточки товаров</a></li>
-            <li><a href="#">Заявка</a></li>
             <li><a href="#">Контакты</a></li>
+            <li><a href="#"></a>Корзина</li>
+            <li><a href="#"></a>Заказы</li>
         </ul>
         </div>
 
@@ -428,5 +439,37 @@
   <script src="js/wishlist.js"></script>
   <script src="js/reveal.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/product-detail.js"></script>
+    <!-- Модальное окно с подробностями товара -->
+    <dialog class="product-detail-dialog" id="product-detail-dialog" style="width: min(100% - 32px, 600px); padding: 0; border: none; border-radius: var(--radius-lg); overflow: hidden;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--color-border); background: var(--color-surface);">
+            <h2 id="dialog-product-title" style="margin: 0; font-size: 20px;">Название товара</h2>
+            <button id="close-detail-dialog" type="button" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--color-muted);">&times;</button>
+        </div>
+
+        <div style="padding: 20px; display: flex; flex-direction: column; gap: 20px;">
+            <div id="dialog-product-image-wrapper" style="background: #f4f4f4; border-radius: 8px; height: 200px; display: flex; align-items: center; justify-content: center;">
+                <img id="dialog-product-image" src="" alt="" style="max-height: 180px; max-width: 100%; object-fit: contain;">
+            </div>
+            
+            <div>
+                <p style="font-size: 16px; line-height: 1.6; color: var(--color-text); margin-top: 0;" id="dialog-product-description">
+                    Загрузка описания...
+                </p>
+
+                <div id="dialog-product-specs" style="background: var(--color-surface); padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; line-height: 1.8;">
+                </div>
+
+                <p style="font-size: 24px; font-weight: bold; margin-bottom: 20px;" id="dialog-product-price">
+                    Цена: 0 руб.
+                </p>
+                
+                <button class="button button--primary" style="width: 100%; padding: 12px;" id="add-to-cart-from-dialog">
+                    Добавить в корзину
+                </button>
+            </div>
+        </div>
+    </dialog>
 </body>
 </html>

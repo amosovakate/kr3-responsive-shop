@@ -5,28 +5,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartCountSpan = document.getElementById('cart-count');
     const emptyState = document.getElementById('empty-cart-state');
     const continueShoppingBtn = document.getElementById('continue-shopping');
-    const cartItemsCountEl = document.getElementById('cart-items-count');
     
+    // Калькулятор доставки
     const deliveryMethodSelect = document.getElementById('delivery-method');
     const expressCheckbox = document.getElementById('express-delivery');
     const deliveryCostInfo = document.getElementById('delivery-cost-info');
 
-    // Элементы промокода
+    // Промокод
     const promoInput = document.getElementById('promo-input');
     const promoButton = document.getElementById('apply-promo');
-    const cancelPromoBtn = document.getElementById('cancel-promo'); // Новая кнопка
+    const cancelPromoBtn = document.getElementById('cancel-promo');
+    
+    // Модальное окно оформления заказа
+    const openCheckoutBtn = document.getElementById('open-checkout-btn');
+    const checkoutDialog = document.getElementById('checkout-dialog');
+    const closeCheckoutDialog = document.getElementById('close-checkout-dialog');
+    const inlineForm = document.getElementById('inline-checkout-form');
     
     let cart = JSON.parse(localStorage.getItem('shoply-cart')) || [];
     let discountPercent = 0;
 
-    // Функция для обновления вида кнопок и поля ввода
+    // --- 1. ЛОГИКА ПРОМОКОДА ---
     function updatePromoUI(isApplied) {
         if (isApplied) {
             promoInput.disabled = true;
             promoInput.style.borderColor = 'var(--color-success)';
-            promoButton.style.display = 'none'; // Скрываем "Применить"
-            cancelPromoBtn.style.display = 'inline-block'; // Показываем "Отменить"
-            cancelPromoBtn.textContent = 'Отменить'; // Сбрасываем текст, если было "Применен ✓"
+            promoButton.style.display = 'none';
+            cancelPromoBtn.style.display = 'inline-block';
+            cancelPromoBtn.textContent = 'Отменить';
         } else {
             promoInput.disabled = false;
             promoInput.value = '';
@@ -38,7 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Загружаем скидку, если она была применена ранее
     if (localStorage.getItem('shoply-discount')) {
         discountPercent = parseInt(localStorage.getItem('shoply-discount'));
         if (promoInput) {
@@ -47,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // --- 2. КАЛЬКУЛЯТОР ДОСТАВКИ ---
     function calculateDelivery() {
         let deliveryCost = parseInt(deliveryMethodSelect.value) || 0;
         if (expressCheckbox.checked) {
@@ -55,16 +61,27 @@ document.addEventListener('DOMContentLoaded', () => {
         return deliveryCost;
     }
 
+    // --- 3. ОТРИСОВКА КОРЗИНЫ ---
     function renderCart() {
         if (cartCountSpan) cartCountSpan.textContent = cart.length;
+
+        // Получаем секцию с промокодом и бонусами
+        const promoBonusSection = document.getElementById('promo-bonus-section');
 
         if (cart.length === 0) {
             emptyState.style.display = 'block';
             cartSummary.style.display = 'none';
             continueShoppingBtn.style.display = 'none';
             cartItemsContainer.innerHTML = ''; 
+            
+            // Скрываем секцию с промокодом и бонусами
+            if (promoBonusSection) promoBonusSection.style.display = 'none';
+            
             return;
         }
+
+        // Показываем секцию обратно, если товары появились
+        if (promoBonusSection) promoBonusSection.style.display = 'block';
 
         emptyState.style.display = 'none';
         cartSummary.style.display = 'block';
@@ -97,9 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         updateTotalPrice(itemsTotal);
-        if (cartItemsCountEl) cartItemsCountEl.textContent = cart.length;
     }
 
+    // --- 4. ПЕРЕСЧЕТ ИТОГОВОЙ СУММЫ ---
     function updateTotalPrice(itemsTotal) {
         const deliveryCost = calculateDelivery();
         const discountAmount = Math.round(itemsTotal * (discountPercent / 100));
@@ -107,47 +124,65 @@ document.addEventListener('DOMContentLoaded', () => {
         
         totalPriceEl.textContent = finalTotal;
         
+        // Более компактный текст
         let infoText = "";
+        
         if (deliveryCost > 0) {
-            infoText += `(включая доставку ${deliveryCost} руб.)`;
+            infoText += `Доставка: ${deliveryCost} ₽. `;
         } else {
-            infoText += `(доставка бесплатно)`;
+            infoText += `Доставка: 0 ₽. `;
         }
 
         if (discountAmount > 0) {
-            infoText += ` (скидка ${discountAmount} руб.)`;
+            infoText += `Скидка: -${discountAmount} ₽.`;
         }
 
         deliveryCostInfo.textContent = infoText;
     }
 
-    // Слушатели для калькулятора
+    // --- 5. СЛУШАТЕЛИ СОБЫТИЙ ---
+    
+    // Калькулятор доставки и блокировка срочной доставки
     if (deliveryMethodSelect && expressCheckbox) {
+        
+        // Функция проверки и блокировки
+        function toggleExpressDelivery() {
+            if (deliveryMethodSelect.value === "0") { // Самовывоз
+                expressCheckbox.checked = false;
+                expressCheckbox.disabled = true;
+                expressCheckbox.parentElement.style.opacity = "0.5";
+                expressCheckbox.parentElement.style.cursor = "not-allowed";
+            } else {
+                expressCheckbox.disabled = false;
+                expressCheckbox.parentElement.style.opacity = "1";
+                expressCheckbox.parentElement.style.cursor = "pointer";
+            }
+        }
+
+        // Вызываем при загрузке страницы
+        toggleExpressDelivery();
+
         const handleDeliveryChange = () => {
+            toggleExpressDelivery(); // Проверяем при смене доставки
             let itemsTotal = cart.reduce((sum, item) => sum + item.price, 0);
             updateTotalPrice(itemsTotal);
         };
-
+        
         deliveryMethodSelect.addEventListener('change', handleDeliveryChange);
         expressCheckbox.addEventListener('change', handleDeliveryChange);
     }
 
-    // --- ЛОГИКА ПРОМОКОДА ---
-    
-    // Применение
+    // Промокод: Применение
     if (promoButton && promoInput) {
         promoButton.addEventListener('click', () => {
             const code = promoInput.value.trim().toUpperCase();
-            
             if (code === 'SHOPLY10') {
                 discountPercent = 10;
                 localStorage.setItem('shoply-discount', discountPercent);
-                
                 showNotification('Промокод применен! Скидка 10%');
                 
                 let itemsTotal = cart.reduce((sum, item) => sum + item.price, 0);
                 updateTotalPrice(itemsTotal);
-                
                 updatePromoUI(true);
             } else if (code) {
                 showNotification('Такого промокода не существует. Попробуйте SHOPLY10', true);
@@ -156,29 +191,75 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Отмена
+    // Промокод: Отмена
     if (cancelPromoBtn) {
         cancelPromoBtn.addEventListener('click', () => {
             discountPercent = 0;
-            localStorage.removeItem('shoply-discount'); // Удаляем из памяти
-            
+            localStorage.removeItem('shoply-discount');
             showNotification('Промокод отменен');
             
             let itemsTotal = cart.reduce((sum, item) => sum + item.price, 0);
             updateTotalPrice(itemsTotal);
-            
             updatePromoUI(false);
         });
     }
 
+    // Удаление товара из корзины
     window.removeFromCart = function(index) {
         cart.splice(index, 1);
         localStorage.setItem('shoply-cart', JSON.stringify(cart));
         renderCart();
     };
 
+    // --- 6. МОДАЛЬНОЕ ОКНО ОФОРМЛЕНИЯ ---
+    if (openCheckoutBtn && checkoutDialog) {
+        openCheckoutBtn.addEventListener('click', () => {
+            checkoutDialog.showModal();
+        });
+    }
+    
+    if (closeCheckoutDialog && checkoutDialog) {
+        closeCheckoutDialog.addEventListener('click', () => {
+            checkoutDialog.close();
+        });
+    }
+
+    // Отправка формы
+    if (inlineForm) {
+        inlineForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Очистка ошибок
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+            document.querySelectorAll('.order-form__input').forEach(el => el.style.borderColor = 'var(--color-border)');
+            
+            let isValid = true;
+            const name = document.getElementById('name');
+            const phone = document.getElementById('phone');
+            const email = document.getElementById('email');
+            const address = document.getElementById('address');
+            const agree = document.getElementById('agree');
+
+            if (name.value.trim().length < 2) { document.getElementById('error-name').textContent = 'Введите имя'; isValid = false; }
+            if (phone.value.trim().length < 10) { document.getElementById('error-phone').textContent = 'Введите телефон'; isValid = false; }
+            if (!email.value.includes('@')) { document.getElementById('error-email').textContent = 'Введите email'; isValid = false; }
+            if (address.value.trim().length < 5) { document.getElementById('error-address').textContent = 'Введите адрес'; isValid = false; }
+            if (!agree.checked) { document.getElementById('error-agree').textContent = 'Нужно согласие'; isValid = false; }
+
+            if (isValid) {
+                localStorage.removeItem('shoply-cart');
+                localStorage.removeItem('shoply-discount');
+                checkoutDialog.close();
+                showOrderSuccess();
+            }
+        });
+    }
+
+    // Запуск отрисовки
     renderCart();
 });
+
+// --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---
 
 // Уведомление (Toast)
 function showNotification(message, isError = false) {
@@ -215,3 +296,65 @@ function showNotification(message, isError = false) {
         }, 300);
     }, 3000);
 }
+
+// Окно успешного оформления заказа
+function showOrderSuccess() {
+    const overlay = document.createElement('div');
+    overlay.style.position = 'fixed';
+    overlay.style.top = '0';
+    overlay.style.left = '0';
+    overlay.style.width = '100%';
+    overlay.style.height = '100%';
+    overlay.style.backgroundColor = 'rgba(0,0,0,0.5)';
+    overlay.style.zIndex = '9998';
+    overlay.style.display = 'flex';
+    overlay.style.alignItems = 'center';
+    overlay.style.justifyContent = 'center';
+    overlay.style.backdropFilter = 'blur(3px)'; 
+    
+    const modal = document.createElement('div');
+    modal.style.backgroundColor = '#ffffff';
+    modal.style.padding = '40px';
+    modal.style.borderRadius = '16px';
+    modal.style.textAlign = 'center';
+    modal.style.maxWidth = '400px';
+    modal.style.boxShadow = '0 10px 30px rgba(0,0,0,0.2)';
+    modal.style.transform = 'scale(0.8)';
+    modal.style.opacity = '0';
+    modal.style.transition = 'all 0.3s ease';
+    
+    modal.innerHTML = `
+        <div style="font-size: 60px; margin-bottom: 20px;">🎉</div>
+        <h2 style="margin-top: 0; color: #222; font-size: 24px;">Заказ оформлен!</h2>
+        <p style="color: #666; font-size: 16px; line-height: 1.5; margin-bottom: 25px;">
+            Спасибо за покупку. Мы свяжемся с вами в ближайшее время для подтверждения деталей.
+        </p>
+        <div style="width: 100%; height: 4px; background: #eee; border-radius: 2px; overflow: hidden;">
+            <div style="width: 0%; height: 100%; background: #168a2f; animation: progress 3s linear forwards;"></div>
+        </div>
+        <p style="font-size: 12px; color: #999; margin-top: 15px;">Перенаправление на главную...</p>
+    `;
+    
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+    
+    setTimeout(() => {
+        modal.style.transform = 'scale(1)';
+        modal.style.opacity = '1';
+    }, 10);
+
+    // Перенаправление через 3 секунды
+    setTimeout(() => {
+        window.location.href = 'index.html';
+    }, 3000);
+}
+
+// Добавляем CSS-анимацию для полоски прогресса
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes progress {
+        from { width: 0%; }
+        to { width: 100%; }
+    }
+`;
+document.head.appendChild(style);

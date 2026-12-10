@@ -12,58 +12,53 @@
     <link rel="stylesheet" href="css/responsive.css"> 
 </head>
 <body>
-<header class="site-header">
-    <div class="site-header__inner">
-        
-        <!-- ЛЕВАЯ КОЛОНКА: Логотип и иконки под ним -->
-        <div class="header-left">
+    <header class="site-header">
+        <div class="site-header__inner">
+            
+            <!-- ЛЕВАЯ ЧАСТЬ: Логотип -->
             <div class="logo">
                 <span class="logo-icon">✦</span> Shoply
             </div>
-            <div class="header-icons">
-                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-                
-                <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное">
-                    ❤️ <span id="wishlist-count">0</span>
-                </a>
 
-            </div>
-        </div>
+            <!-- ПРАВАЯ (ЦЕНТРАЛЬНАЯ) ЧАСТЬ: Меню -->
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="index.html">Главная</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="catalog.html">Каталог</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="about.html">О нас</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="contacts.html">Контакты</a>
+                    </li>
 
-        <!-- ПРАВАЯ (ЦЕНТРАЛЬНАЯ) ЧАСТЬ: Меню -->
-        <nav class="site-nav" aria-label="Основная навигация">
-            <ul class="site-nav__list">
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="index.html">Главная</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="about.html">О нас</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="catalog.html">Каталог</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="product.html">Карточки товаров</a>   
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="contacts.html">Контакты</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="delivery.html">Доставка</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link site-nav__link--active" href="cart.html">Корзина 🛒</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="checkout.html">Заказы</a>
-                </li>
+                    <!-- ИКОНКА ТЕМЫ (Луна) -->
+                    <li class="site-nav__item">
+                        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему" style="background: none; border: none; font-size: 24px; cursor: pointer; padding: 0;">🌙</button>
+                    </li>
+                    <!-- ИКОНКА ИЗБРАННОГО (Сердечко) -->
+                    <li class="site-nav__item">
+                        <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное" style="font-size: 20px;">
+                            ❤️ <span id="wishlist-count">0</span>
+                        </a>
+                    </li>
+
+                    <!-- ИКОНКА КОРЗИНЫ (Идет после избранного и темы) -->
+                    <li class="site-nav__item">
+                        <a class="site-nav__link site-nav__link--active" href="cart.html">🛒</a>
+                    </li>
+
                 </ul>
             </nav>
         </div>
     </header>
 
     <!-- ОСНОВНОЙ КОНТЕНТ КОРЗИНЫ -->
-    <main class="container" style="padding-top: 20px; padding-bottom: 80px; min-height: 100vh;">
+    <main style="max-width: 1400px; margin: 0 auto; padding: 20px 40px 80px;">
         
         <!-- 1. Хлебные крошки (навигация) -->
         <nav class="breadcrumbs" aria-label="Хлебные крошки" style="margin-bottom: 20px;">
@@ -75,16 +70,90 @@
         <h1 style="margin-bottom: 30px;">Ваша корзина</h1>
 
         <!-- 3. Основной контент (Сетка: слева товары, справа итог) -->
-        <div class="cart-layout" style="display: grid; grid-template-columns: 1fr 350px; gap: 40px; align-items: start; margin-bottom: 60px;">
+        <div class="cart-layout" style="display: grid; grid-template-columns: 1fr 325px; gap: 40px; align-items: start; margin-bottom: 60px;">
             
-            <!-- ЛЕВАЯ ЧАСТЬ: Список товаров -->
+            <!-- ЛЕВАЯ ЧАСТЬ: Список товаров и Форма -->
             <div class="cart-items-section">
                 <!-- Сюда JS будет вставлять товары -->
                 <div id="cart-items" class="product-list"></div>
                 
-                <!-- Кнопка "Продолжить покупки" (появится, если есть товары) -->
+                <!-- Кнопка "Продолжить покупки" -->
                 <div id="continue-shopping" style="display: none; margin-top: 20px;">
                     <a href="index.html" class="button button--secondary">← Продолжить покупки</a>
+                </div>
+                <!-- БЛОК "ПРОМОКОД И БОНУСЫ" -->
+                <section class="section" id="promo-bonus-section" style="margin-top: 40px; margin-bottom: 40px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        
+                        <!-- Левая карточка: Промокод -->
+                        <div style="background: var(--color-surface); padding: 30px; border-radius: var(--radius-lg); border: 1px dashed var(--color-primary); display: flex; flex-direction: column; justify-content: center;">
+                            <h3 style="font-size: 20px; margin-top: 0; margin-bottom: 15px;">У вас есть промокод?</h3>
+                            <p style="color: var(--color-muted); font-size: 14px; margin-bottom: 20px;">
+                                Введите код, чтобы получить скидку на этот заказ.
+                            </p>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <input type="text" id="promo-input" placeholder="Введите код" style="flex-grow: 1; padding: 10px 15px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px;">
+                                <button class="button button--primary" type="button" id="apply-promo" style="padding: 10px 20px;">Применить</button>
+                                <!-- Кнопка Отмены (скрыта по умолчанию) -->
+                                <button class="button button--secondary" type="button" id="cancel-promo" style="padding: 10px 20px; display: none; color: var(--color-danger); border-color: var(--color-danger);">Отменить</button>
+                            </div>
+                        </div>
+
+                        <!-- Правая карточка: Бонусы -->
+                        <div style="background: var(--color-surface-accent); padding: 30px; border-radius: var(--radius-lg); display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;">
+                            <div style="position: absolute; right: -20px; top: -20px; font-size: 100px; opacity: 0.1;">🎁</div>
+                            <h3 style="font-size: 20px; margin-top: 0; margin-bottom: 15px;">Копите бонусы</h3>
+                            <p style="color: var(--color-muted); font-size: 14px; margin-bottom: 15px;">
+                                С каждой покупки мы начисляем 5% бонусами. Ими можно оплатить до 30% следующего заказа.
+                            </p>
+                            <div style="font-weight: bold; color: var(--color-primary); font-size: 18px;">
+                                Ваш баланс: 0 бонусов
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+                <!-- ФОРМА ОФОРМЛЕНИЯ ЗАКАЗА (появляется, когда есть товары) -->
+                <div id="checkout-form-wrapper" style="display: none; margin-top: 40px; background: var(--color-bg); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                    <h2 style="margin-top: 0; margin-bottom: 20px;">Оформление заказа</h2>
+                    
+                    <form id="inline-checkout-form" novalidate>
+                        <div class="order-form__field">
+                            <label class="order-form__label" for="name">Ваше имя *</label>
+                            <input class="order-form__input" id="name" name="name" type="text" placeholder="Иван Иванов" required minlength="2">
+                            <small class="error-message" id="error-name"></small>
+                        </div>
+
+                        <div class="order-form__field">
+                            <label class="order-form__label" for="phone">Телефон *</label>
+                            <input class="order-form__input" id="phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" required>
+                            <small class="error-message" id="error-phone"></small>
+                        </div>
+
+                        <div class="order-form__field">
+                            <label class="order-form__label" for="email">E-mail *</label>
+                            <input class="order-form__input" id="email" name="email" type="email" placeholder="example@mail.ru" required>
+                            <small class="error-message" id="error-email"></small>
+                        </div>
+
+                        <div class="order-form__field">
+                            <label class="order-form__label" for="address">Адрес доставки *</label>
+                            <input class="order-form__input" id="address" name="address" type="text" placeholder="Город, улица, дом" required>
+                            <small class="error-message" id="error-address"></small>
+                        </div>
+
+                        <div class="order-form__field">
+                            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer;">
+                                <input type="checkbox" id="agree" required>
+                                Я согласен с условиями обработки персональных данных
+                            </label>
+                            <small class="error-message" id="error-agree"></small>
+                        </div>
+
+                        <button type="submit" class="button button--primary" style="width: 100%; padding: 15px; font-size: 18px; margin-top: 10px;">
+                            Подтвердить заказ
+                        </button>
+                    </form>
                 </div>
             </div>
 
@@ -92,46 +161,45 @@
             <aside class="cart-summary-panel" id="cart-summary" style="display: none; position: sticky; top: 20px; background: var(--color-surface); padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
                 <h2 style="font-size: 20px; margin-top: 0; margin-bottom: 20px;">Ваш заказ</h2>
                 
-            <div class="delivery-calculator" style="margin: 20px 0; padding: 15px; background-color: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
-                <h3 style="font-size: 16px; margin-top: 0; margin-bottom: 15px;">Доставка</h3>
-                
-                <div class="delivery-option" style="margin-bottom: 10px;">
-                    <label for="delivery-method" style="font-size: 14px; display: block; margin-bottom: 5px;">Способ доставки:</label>
-                    <select id="delivery-method" class="order-form__select" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
-                        <option value="0">Самовывоз (0 руб.)</option>
-                        <option value="300">Курьером по Москве (+300 руб.)</option>
-                        <option value="500">Почта России (+500 руб.)</option>
-                    </select>
+                <!-- Калькулятор доставки -->
+                <div class="delivery-calculator" style="margin: 20px 0; padding: 15px; background-color: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+                    <h3 style="font-size: 16px; margin-top: 0; margin-bottom: 15px;">Доставка</h3>
+                    <div class="delivery-option" style="margin-bottom: 10px;">
+                        <label for="delivery-method" style="font-size: 14px; display: block; margin-bottom: 5px;">Способ доставки:</label>
+                        <select id="delivery-method" class="order-form__select" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            <option value="0">Самовывоз (0 руб.)</option>
+                            <option value="300">Курьером по Москве (+300 руб.)</option>
+                            <option value="500">Почта России (+500 руб.)</option>
+                        </select>
+                    </div>
+                    <div class="delivery-option--checkbox" style="margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer;">
+                            <input type="checkbox" id="express-delivery" value="500">
+                            Срочная доставка (+500 руб.)
+                        </label>
+                    </div>
                 </div>
 
-                <div class="delivery-option--checkbox" style="margin-top: 10px;">
-                    <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer;">
-                        <input type="checkbox" id="express-delivery" value="500">
-                        Срочная доставка (+500 руб.)
-                    </label>
+
+
+                <hr style="border: none; border-top: 1px solid var(--color-border); margin: 20px 0;">
+
+                <!-- Итого -->
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 24px; font-weight: bold; margin-bottom: 25px;">
+                    <span>Итого:</span>
+                    <div style="text-align: right;">
+                        <span id="total-price" style="color: var(--color-primary);">0</span> <span style="font-size: 16px; font-weight: normal;">руб.</span>
+                        <div id="delivery-cost-info" style="font-size: 12px; color: var(--color-muted); font-weight: normal; margin-top: 5px;"></div>
+                    </div>
                 </div>
-            </div>
-            <!-- КОНЕЦ БЛОКА КАЛЬКУЛЯТОРА -->
 
-            <hr style="border: none; border-top: 1px solid var(--color-border); margin: 20px 0;">
+                <button id="open-checkout-btn" class="button button--primary" style="width: 100%; padding: 15px; font-size: 18px; margin-top: 20px;">
+                    Оформить заказ
+                </button>
 
-            <!-- Ваш блок с Итого: -->
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 24px; font-weight: bold; margin-bottom: 25px;">
-                <span>Итого:</span>
-                <div style="text-align: right;">
-                    <span id="total-price" style="color: var(--color-primary);">0</span> <span style="font-size: 16px; font-weight: normal;">руб.</span>
-                    <div id="delivery-cost-info" style="font-size: 12px; color: var(--color-muted); font-weight: normal; margin-top: 5px;"></div>
-                </div>
-            </div>
-
-            <!-- ВОТ ЭТА КНОПКА, КОТОРОЙ НЕ ХВАТАЛО -->
-            <a href="checkout.html" class="button button--primary" style="display: block; text-align: center; padding: 15px; font-size: 18px; width: 100%; box-sizing: border-box;">
-                Оформить заказ
-            </a>
-
-            <p style="font-size: 12px; color: var(--color-muted); text-align: center; margin-top: 15px; margin-bottom: 0;">
-                Нажимая кнопку, вы соглашаетесь с условиями обработки данных.
-            </p>
+                <p style="font-size: 12px; color: var(--color-muted); text-align: center; margin-top: 15px; margin-bottom: 0;">
+                    Нажимая кнопку, вы соглашаетесь с условиями обработки данных.
+                </p>
             </aside>
         </div>
 
@@ -178,38 +246,6 @@
                     <p class="product-card__price">Цена: 600 руб.</p>
                     <a href="catalog.html" class="button button--secondary" style="text-align: center; margin-top: auto;">В каталог</a>
                 </article>
-
-            </div>
-        </section>
-        <!-- БЛОК "ПРОМОКОД И БОНУСЫ" -->
-        <section class="section" style="margin-top: 40px; margin-bottom: 40px;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
-                
-                <!-- Левая карточка: Промокод -->
-                <div style="background: var(--color-surface); padding: 30px; border-radius: var(--radius-lg); border: 1px dashed var(--color-primary); display: flex; flex-direction: column; justify-content: center;">
-                    <h3 style="font-size: 20px; margin-top: 0; margin-bottom: 15px;">У вас есть промокод?</h3>
-                    <p style="color: var(--color-muted); font-size: 14px; margin-bottom: 20px;">
-                        Введите код, чтобы получить скидку на этот заказ.
-                    </p>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <input type="text" id="promo-input" placeholder="Введите код" style="flex-grow: 1; padding: 10px 15px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px;">
-                        <button class="button button--primary" type="button" id="apply-promo" style="padding: 10px 20px;">Применить</button>
-                        <!-- Кнопка Отмены (скрыта по умолчанию) -->
-                        <button class="button button--secondary" type="button" id="cancel-promo" style="padding: 10px 20px; display: none; color: var(--color-danger); border-color: var(--color-danger);">Отменить</button>
-                    </div>
-                </div>
-
-                <!-- Правая карточка: Бонусы -->
-                <div style="background: var(--color-surface-accent); padding: 30px; border-radius: var(--radius-lg); display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;">
-                    <div style="position: absolute; right: -20px; top: -20px; font-size: 100px; opacity: 0.1;">🎁</div>
-                    <h3 style="font-size: 20px; margin-top: 0; margin-bottom: 15px;">Копите бонусы</h3>
-                    <p style="color: var(--color-muted); font-size: 14px; margin-bottom: 15px;">
-                        С каждой покупки мы начисляем 5% бонусами. Ими можно оплатить до 30% следующего заказа.
-                    </p>
-                    <div style="font-weight: bold; color: var(--color-primary); font-size: 18px;">
-                        Ваш баланс: 0 бонусов
-                    </div>
-                </div>
 
             </div>
         </section>
@@ -261,10 +297,12 @@
         <h3>Навигация</h3>
         <ul>
             <li><a href="#">Главная</a></li>
+            <li><a href="#">О нас</a></li>
             <li><a href="#">Каталог</a></li>
             <li><a href="#">Карточки товаров</a></li>
-            <li><a href="#">Заявка</a></li>
             <li><a href="#">Контакты</a></li>
+            <li><a href="#"></a>Корзина</li>
+            <li><a href="#"></a>Заказы</li>
         </ul>
         </div>
 
@@ -322,5 +360,42 @@
     <script src="js/cart-page.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/scroll-top.js"></script>
+    <!-- Модальное окно оформления заказа -->
+    <dialog id="checkout-dialog" style="width: min(100% - 32px, 500px); padding: 0; border: none; border-radius: var(--radius-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--color-border); background: var(--color-surface);">
+            <h2 style="margin: 0; font-size: 20px;">Оформление заказа</h2>
+            <button id="close-checkout-dialog" type="button" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+        </div>
+        <form id="inline-checkout-form" novalidate style="padding: 20px;">
+            <div class="order-form__field">
+                <label class="order-form__label" for="name">Ваше имя *</label>
+                <input class="order-form__input" id="name" name="name" type="text" placeholder="Иван Иванов" required minlength="2">
+                <small class="error-message" id="error-name"></small>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="phone">Телефон *</label>
+                <input class="order-form__input" id="phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" required>
+                <small class="error-message" id="error-phone"></small>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="email">E-mail *</label>
+                <input class="order-form__input" id="email" name="email" type="email" placeholder="example@mail.ru" required>
+                <small class="error-message" id="error-email"></small>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="address">Адрес доставки *</label>
+                <input class="order-form__input" id="address" name="address" type="text" placeholder="Город, улица, дом" required>
+                <small class="error-message" id="error-address"></small>
+            </div>
+            <div class="order-form__field">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="agree" required>
+                    Я согласен с условиями обработки данных
+                </label>
+                <small class="error-message" id="error-agree"></small>
+            </div>
+            <button type="submit" class="button button--primary" style="width: 100%; padding: 12px; margin-top: 10px;">Подтвердить заказ</button>
+        </form>
+    </dialog>
 </body>
 </html>

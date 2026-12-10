@@ -2083,3 +2083,100 @@ body.dark-theme .review-card__date {
   font-size: 18px;
   margin-top: 20px;
 }
+
+/* Выравнивание иконок в меню */
+.site-nav__list {
+    align-items: center; /* Выравниваем по центру по вертикали */
+}
+
+/* Общий стиль для всех иконок (луна, сердечко, корзина) */
+.site-nav__item .theme-toggle,
+.site-nav__item .wishlist-link,
+.site-nav__item .site-nav__link[href="cart.html"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px; /* Единый размер шрифта для эмодзи */
+    line-height: 1;
+    text-decoration: none;
+    padding: 5px; /* Небольшой отступ вокруг */
+}
+
+/* Убираем стандартный фон и рамку у кнопки темы */
+.site-nav__item .theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* Чтобы цифра в избранном была чуть меньше */
+.wishlist-link span {
+    font-size: 16px;
+    margin-left: 2px;
+}
+
+/* Уменьшаем высоту картинки в модалке */
+#dialog-product-image-wrapper {
+    height: 150px !important; /* Было 200px */
+}
+
+/* Уменьшаем отступы внутри окна */
+.product-detail-dialog > div:nth-child(2) {
+    padding: 15px !important;
+    gap: 15px !important;
+}
+
+/* Чуть уменьшаем описание и характеристики */
+#dialog-product-description {
+    font-size: 14px !important;
+    margin-bottom: 10px !important;
+}
+
+#dialog-product-specs {
+    padding: 10px !important;
+    margin-bottom: 15px !important;
+    font-size: 13px !important;
+}
+
+#dialog-product-price {
+    font-size: 20px !important;
+    margin-bottom: 15px !important;
+}
+
+/* Центрирование картинки в модальном окне */
+#dialog-product-image-wrapper {
+    width: 100%;            /* Блок занимает всю ширину */
+    height: 220px;          /* Фиксированная высота */
+    display: flex;
+    align-items: center;    /* Центрируем по вертикали */
+    justify-content: center; /* Центрируем по горизонтали */
+    overflow: hidden;       /* Обрезаем лишнее, если картинка больше */
+    border-radius: 8px;
+    background-color: #f4f4f4;
+}
+
+#dialog-product-image-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;    /* Картинка вписывается, не искажаясь */
+    display: block;
+}
+
+#dialog-product-image-wrapper {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: transparent; /* <--- Убираем серый фон */
+}
+
+#dialog-product-image-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
