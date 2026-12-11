@@ -69,22 +69,41 @@
 
         <!-- Блок с миссией и картинкой -->
         <section class="section" style="margin-bottom: 50px;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
-                <div class="about-image-wrapper" style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); min-height: 350px; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">
-                    <!-- Заглушка, если нет фото. Замените на свою -->
-                    <span style="font-size: 100px;">🏢</span>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch;">
+                
+                <!-- ЛЕВАЯ ЧАСТЬ: КАРТИНКА -->
+                <div class="about-image-wrapper" style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-height: 500px; background-color: #fce4ec;">
+                    <img src="images/about-us.png" alt="Наши флористы" class="about-image" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;">
                 </div>
-                <div>
-                    <h2 style="margin-top: 0;">Наша миссия — делать покупки простыми</h2>
-                    <p style="color: var(--color-muted); line-height: 1.8; font-size: 16px;">
-                        Мы создали Fleur, чтобы вы могли находить качественные товары по честным ценам без лишних сложностей. 
-                        Мы верим, что онлайн-шопинг должен приносить радость, а не стресс.
+
+                <!-- ПРАВАЯ ЧАСТЬ: ТЕКСТ -->
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    
+                    <!-- Декоративная линия и бейдж -->
+                    <div style="border-left: 4px solid var(--color-primary); padding-left: 20px; margin-bottom: 25px;">
+                        <span class="about-badge" style="background-color: var(--color-surface-accent); color: var(--color-primary); margin-bottom: 10px;">О компании</span>
+                        <h2 style="margin: 0; font-size: 32px; line-height: 1.2; color: var(--color-text);">
+                            Наша миссия — дарить красоту
+                        </h2>
+                    </div>
+
+                    <p style="color: var(--color-muted); line-height: 1.8; font-size: 16px; margin-bottom: 15px;">
+                        Мы создали <strong style="color: var(--color-text);">Fleur</strong>, чтобы дарить вам радость и красоту каждый день. Наши флористы собирают авторские букеты только из свежих сезонных цветов, чтобы каждый подарок был особенным.
                     </p>
-                    <p style="color: var(--color-muted); line-height: 1.8; font-size: 16px;">
-                        Наша команда тщательно отбирает каждого продавца и проверяет каждую партию товара. 
-                        Мы гордимся тем, что тысячи клиентов возвращаются к нам снова и снова.
+
+
+                    <p style="color: var(--color-muted); line-height: 1.8; font-size: 16px; margin-bottom: 20px;">
+                        Наши флористы  настоящие художники, которые постоянно учатся и следят за мировыми трендами. Они готовы собрать для вас как классический букет из роз, так и смелый авторский микс. Мы работаем без выходных, чтобы вы могли порадовать близких в любой момент.
                     </p>
+
+                    <!-- Блок с цитатой или выделением -->
+                    <div style="background: var(--color-surface); padding: 15px 20px; border-radius: var(--radius-md); border-left: 3px solid var(--color-primary);">
+                        <p style="margin: 0; font-style: italic; color: var(--color-muted); font-size: 15px;">
+                            «Спасибо, что выбираете Fleur. Мы делаем всё, чтобы каждый ваш заказ приносил радость, а цветы радовали глаз как можно дольше.»
+                        </p>
+                    </div>
                 </div>
+
             </div>
         </section>
 
@@ -110,27 +129,46 @@
             </div>
         </section>
 
-        <!-- Блок с преимуществами -->
+        <!-- Блок Преимущества -->
         <section class="section" style="margin-bottom: 50px;">
             <h2 style="text-align: center; margin-bottom: 40px;">Почему выбирают нас</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
                 
-                <div style="text-align: center; padding: 20px;">
-                    <div style="font-size: 50px; margin-bottom: 15px;">🛡️</div>
-                    <h3 style="margin-bottom: 10px;">Только проверенные продавцы</h3>
-                    <p style="color: var(--color-muted); font-size: 14px; line-height: 1.6;">Каждый продавец проходит модерацию, чтобы вы получали только качественный товар.</p>
+                <!-- Карточка 1 -->
+                <div style="background: #fff; padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(216, 27, 96, 0.05); border: 1px solid #fce4ec; transition: transform 0.3s ease;">
+                    <div style="width: 70px; height: 70px; background: #fce4ec; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <!-- Иконка щита (SVG) -->
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d81b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3 style="margin: 0 0 10px 0; font-size: 18px; color: #222;">Только проверенные продавцы</h3>
+                    <p style="margin: 0; color: #777; font-size: 14px; line-height: 1.6;">
+                        Каждый продавец проходит модерацию, чтобы вы получали только качественный товар.
+                    </p>
                 </div>
 
-                <div style="text-align: center; padding: 20px;">
-                    <div style="font-size: 50px; margin-bottom: 15px;">🚚</div>
-                    <h3 style="margin-bottom: 10px;">Быстрая доставка</h3>
-                    <p style="color: var(--color-muted); font-size: 14px; line-height: 1.6;">Отправляем заказы в день оплаты и отслеживаем каждый шаг до вашей двери.</p>
+                <!-- Карточка 2 -->
+                <div style="background: #fff; padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(216, 27, 96, 0.05); border: 1px solid #fce4ec; transition: transform 0.3s ease;">
+                    <div style="width: 70px; height: 70px; background: #fce4ec; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <!-- Иконка грузовика (SVG) -->
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d81b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <h3 style="margin: 0 0 10px 0; font-size: 18px; color: #222;">Быстрая доставка</h3>
+                    <p style="margin: 0; color: #777; font-size: 14px; line-height: 1.6;">
+                        Отправляем заказы в день оплаты и отслеживаем каждый шаг до вашей двери.
+                    </p>
                 </div>
 
-                <div style="text-align: center; padding: 20px;">
-                    <div style="font-size: 50px; margin-bottom: 15px;">💬</div>
-                    <h3 style="margin-bottom: 10px;">Поддержка 24/7</h3>
-                    <p style="color: var(--color-muted); font-size: 14px; line-height: 1.6;">Наши менеджеры всегда на связи и готовы помочь с выбором или возвратом.</p>
+                <!-- Карточка 3 -->
+                <div style="background: #fff; padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(216, 27, 96, 0.05); border: 1px solid #fce4ec; transition: transform 0.3s ease;">
+                    <div style="width: 70px; height: 70px; background: #fce4ec; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <!-- Иконка сердца (SVG) -->
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d81b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <h3 style="margin: 0 0 10px 0; font-size: 18px; color: #222;">Поддержка 24/7</h3>
+                    <p style="margin: 0; color: #777; font-size: 14px; line-height: 1.6;">
+                        Наши менеджеры всегда на связи и готовы помочь с выбором или возвратом.
+                    </p>
                 </div>
 
             </div>
@@ -166,10 +204,8 @@
             <li><a href="#">Главная</a></li>
             <li><a href="#">О нас</a></li>
             <li><a href="#">Каталог</a></li>
-            <li><a href="#">Карточки товаров</a></li>
             <li><a href="#">Контакты</a></li>
             <li><a href="#"></a>Корзина</li>
-            <li><a href="#"></a>Заказы</li>
         </ul>
         </div>
 
@@ -212,5 +248,12 @@
         © 2026 Fleur. Все права защищены.
     </div>
     </footer>
+  <script src="js/scroll-top.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/reveal.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product-detail.js"></script>
 </body>
 </html>

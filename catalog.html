@@ -149,202 +149,197 @@
               <input type="text" id="search-input" placeholder="Поиск по товарам..." aria-label="Поиск по сайту" style="flex-grow: 1; border: none; background: transparent; outline: none; font-size: 14px; padding: 5px 0;">
               <button type="button" id="search-btn" aria-label="Найти" style="background: none; border: none; cursor: pointer; font-size: 16px; color: var(--color-muted);">🔍</button>
           </div>
+<div class="products-grid">
+    
+    <!-- Товар 1: Букет роз (В наличии, СО СКИДКОЙ) -->
+    <article class="product-card" data-category="popular" data-price="3500" data-stock="true" data-sale="true">
+        <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-15%</div>
+        <button class="wishlist-btn" type="button" data-id="Букет роз" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #ffebee;">
+            <img src="images/pic1.png" alt="Букет роз" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Букет роз «Классика»</h3>
+        <p class="product-card__description">15 красных роз с зеленью в крафтовой упаковке. Идеальный подарок для любого повода.</p>
+        <p class="product-card__price">
+            <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">4000 руб.</span>
+            3500 руб.
+        </p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Букет роз">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Букет роз">Подробнее</button>
+        </div>
+    </article>
 
-          <div class="products-grid">
-            
-                <!-- Товар 1: Клавиатура (В наличии, СО СКИДКОЙ) -->
-                <article class="product-card" data-category="popular" data-price="3500" data-stock="true" data-sale="true">
-                    <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-12%</div>
-                    <button class="wishlist-btn" type="button" data-id="Клавиатура" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #e3f2fd;">
-                        <img src="images/pic1.png" alt="Клавиатура" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Клавиатура</h3>
-                    <p class="product-card__description">Механическая клавиатура с подсветкой и тихими переключателями. Идеальна для работы и учебы.</p>
-                    <p class="product-card__price">
-                        <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">4000 руб.</span>
-                        3500 руб.
-                    </p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Клавиатура">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Клавиатура">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 2: Тюльпаны (В наличии) -->
+    <article class="product-card" data-category="popular" data-price="2200" data-stock="true" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Тюльпаны" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #fff3e0;">
+            <img src="images/pic2.png" alt="Тюльпаны" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Тюльпаны «Весна»</h3>
+        <p class="product-card__description">25 ярких тюльпанов разных оттенков. Символ пробуждения и радости.</p>
+        <p class="product-card__price">Цена: 2200 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Тюльпаны">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Тюльпаны">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 2: Мышка (НЕТ в наличии) -->
-                <article class="product-card" data-category="popular" data-price="1200" data-stock="false" data-sale="false">
-                    <button class="wishlist-btn" type="button" data-id="Мышка" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #f3e5f5;">
-                        <img src="images/pic2.png" alt="Мышка" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Мышка</h3>
-                    <p class="product-card__description">Беспроводная оптическая мышь с регулировкой чувствительности. Эргономичный корпус.</p>
-                    <p class="product-card__price">Цена: 1200 руб.</p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Мышка">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 3: Пионы в коробке (В наличии, СО СКИДКОЙ) -->
+    <article class="product-card" data-category="new" data-price="4800" data-stock="true" data-sale="true">
+        <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-10%</div>
+        <button class="wishlist-btn" type="button" data-id="Пионы в коробке" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #fce4ec;">
+            <img src="images/pic3.png" alt="Пионы в коробке" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Пионы в коробке «Нежность»</h3>
+        <p class="product-card__description">Розовые пионы в элегантной шляпной коробке. Роскошный подарок для особого случая.</p>
+        <p class="product-card__price">
+            <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">5300 руб.</span>
+            4800 руб.
+        </p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Пионы в коробке">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Пионы в коробке">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 3: Зарядное устройство (В наличии) -->
-                <article class="product-card" data-category="new" data-price="2800" data-stock="true" data-sale="false">
-                    <button class="wishlist-btn" type="button" data-id="Зарядное устройство" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #e8f5e9;">
-                        <img src="images/pic3.png" alt="Зарядное устройство" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Зарядное устройство</h3>
-                    <p class="product-card__description">Компактный блок питания 65 Вт с защитой от перегрева. Подходит для большинства ноутбуков.</p>
-                    <p class="product-card__price">Цена: 2800 руб.</p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Зарядное устройство">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Зарядное устройство">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 4: Подсолнухи (В наличии) -->
+    <article class="product-card" data-category="new" data-price="1800" data-stock="true" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Подсолнухи" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #fffde7;">
+            <img src="images/pic4.png" alt="Подсолнухи" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Подсолнухи «Солнце»</h3>
+        <p class="product-card__description">7 солнечных подсолнухов. Поднимут настроение даже в самый пасмурный день.</p>
+        <p class="product-card__price">Цена: 1800 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Подсолнухи">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Подсолнухи">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 4: Наушники (В наличии, СО СКИДКОЙ) -->
-                <article class="product-card" data-category="popular" data-price="3200" data-stock="true" data-sale="true">
-                    <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-15%</div>
-                    <button class="wishlist-btn" type="button" data-id="Наушники" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #e8eaf6;">
-                        <img src="images/pic4.png" alt="Наушники" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Наушники с микрофоном</h3>
-                    <p class="product-card__description">Накладные наушники с шумоподавляющим микрофоном. Подходят для учёбы, звонков и прослушивания музыки.</p>
-                    <p class="product-card__price">
-                        <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">3800 руб.</span>
-                        3200 руб.
-                    </p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Наушники">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Наушники">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 5: Гортензии (НЕТ в наличии) -->
+    <article class="product-card" data-category="popular" data-price="3900" data-stock="false" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Гортензии" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #e8eaf6;">
+            <img src="images/pic5.png" alt="Гортензии" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Монобукет гортензий</h3>
+        <p class="product-card__description">Белые гортензии в стильной упаковке. Нежный и воздушный букет.</p>
+        <p class="product-card__price">Цена: 3900 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Гортензии">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 5: Веб-камера (НЕТ в наличии) -->
-                <article class="product-card" data-category="new" data-price="2400" data-stock="false" data-sale="false">
-                    <button class="wishlist-btn" type="button" data-id="Веб-камера" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #e0f7fa;">
-                        <img src="images/pic5.png" alt="Веб-камера" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Веб-камера Full HD</h3>
-                    <p class="product-card__description">Веб-камера с разрешением 1080p и встроенным микрофоном. Идеальна для онлайн-занятий и видеозвонков.</p>
-                    <p class="product-card__price">Цена: 2400 руб.</p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Веб-камера">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 6: Хризантемы (В наличии) -->
+    <article class="product-card" data-category="new" data-price="1500" data-stock="true" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Хризантемы" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #fff8e1;">
+            <img src="images/pic6.png" alt="Хризантемы" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Хризантемы «Осень»</h3>
+        <p class="product-card__description">Микс из осенних хризантем. Долго стоят и радуют глаз.</p>
+        <p class="product-card__price">Цена: 1500 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Хризантемы">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Хризантемы">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 6: Коврик для мыши (В наличии) -->
-                <article class="product-card" data-category="new" data-price="600" data-stock="true" data-sale="false">
-                    <button class="wishlist-btn" type="button" data-id="Коврик для мыши" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #fce4ec;">
-                        <img src="images/pic6.png" alt="Коврик для мыши" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Коврик для мыши</h3>
-                    <p class="product-card__description">Большой тканевый коврик с прошитыми краями. Не скользит и защищает стол от царапин.</p>
-                    <p class="product-card__price">Цена: 600 руб.</p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Коврик для мыши">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Коврик для мыши">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 7: Авторский букет (В наличии) -->
+    <article class="product-card" data-category="popular" data-price="5200" data-stock="true" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Авторский букет" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #f3e5f5;">
+            <img src="images/pic7.png" alt="Авторский букет" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Авторский букет «Флорист»</h3>
+        <p class="product-card__description">Сезонные цветы в уникальной композиции от нашего флориста.</p>
+        <p class="product-card__price">Цена: 5200 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Авторский букет">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Авторский букет">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 7: Монитор (В наличии) -->
-                <article class="product-card" data-category="new" data-price="12500" data-stock="true" data-sale="false">
-                    <button class="wishlist-btn" type="button" data-id="Монитор" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #f0f4c3;">
-                        <img src="images/pic7.png" alt="Монитор" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Монитор 24"</h3>
-                    <p class="product-card__description">IPS-монитор с частотой 75 Гц. Яркие цвета и широкие углы обзора для работы и развлечений.</p>
-                    <p class="product-card__price">Цена: 12500 руб.</p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Монитор">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Монитор">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 8: Ромашки (В наличии) -->
+    <article class="product-card" data-category="new" data-price="1200" data-stock="true" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Ромашки" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #f1f8e9;">
+            <img src="images/pic8.png" alt="Ромашки" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Букет ромашек «Летний»</h3>
+        <p class="product-card__description">Полевые ромашки. Простота и очарование лета.</p>
+        <p class="product-card__price">Цена: 1200 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Ромашки">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Ромашки">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 8: Системный блок (В наличии, СО СКИДКОЙ) -->
-                <article class="product-card" data-category="new" data-price="45000" data-stock="true" data-sale="true">
-                    <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-10%</div>
-                    <button class="wishlist-btn" type="button" data-id="Системный блок" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #d7ccc8;">
-                        <img src="images/pic8.png" alt="Системный блок" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Системный блок</h3>
-                    <p class="product-card__description">Производительный компьютер для офиса и учебы. 16 ГБ ОЗУ, SSD 512 ГБ.</p>
-                    <p class="product-card__price">
-                        <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">50000 руб.</span>
-                        45000 руб.
-                    </p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Системный блок">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Системный блок">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 9: Орхидея (НЕТ в наличии) -->
+    <article class="product-card" data-category="new" data-price="2500" data-stock="false" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Орхидея" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #e0f2f1;">
+            <img src="images/pic9.png" alt="Орхидея" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Орхидея в горшке</h3>
+        <p class="product-card__description">Фаленопсис в керамическом горшке. Живет и цветет долгие месяцы.</p>
+        <p class="product-card__price">Цена: 2500 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Орхидея">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 9: Роутер (В наличии) -->
-                <article class="product-card" data-category="new" data-price="4500" data-stock="true" data-sale="false">
-                    <button class="wishlist-btn" type="button" data-id="Роутер" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #b2dfdb;">
-                        <img src="images/pic9.png" alt="Роутер" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Wi-Fi Роутер</h3>
-                    <p class="product-card__description">Двухдиапазонный роутер с поддержкой Wi-Fi 6. Стабильный сигнал по всему дому.</p>
-                    <p class="product-card__price">Цена: 4500 руб.</p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Роутер">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Роутер">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 10: Свадебный букет (В наличии) -->
+    <article class="product-card" data-category="popular" data-price="6000" data-stock="true" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Свадебный букет" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #f9fbe7;">
+            <img src="images/pic10.png" alt="Свадебный букет" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Свадебный букет «Белый»</h3>
+        <p class="product-card__description">Белые розы и эустома для самого важного дня.</p>
+        <p class="product-card__price">Цена: 6000 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Свадебный букет">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Свадебный букет">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 10: Колонки (В наличии) -->
-                <article class="product-card" data-category="new" data-price="2100" data-stock="true" data-sale="false">
-                    <button class="wishlist-btn" type="button" data-id="Колонки" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #ffccbc;">
-                        <img src="images/pic10.png" alt="Колонки" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Акустические колонки</h3>
-                    <p class="product-card__description">Компьютерные колонки 2.0 с чистым звуком и регулятором громкости.</p>
-                    <p class="product-card__price">Цена: 2100 руб.</p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Колонки">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Колонки">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 11: Тюльпаны на 8 марта (В наличии) -->
+    <article class="product-card" data-category="new" data-price="2800" data-stock="true" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Тюльпаны на 8 марта" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #fff1f0;">
+            <img src="images/pic11.png" alt="Тюльпаны на 8 марта" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Букет на 8 Марта «Тюльпаны»</h3>
+        <p class="product-card__description">Красные тюльпаны с мимозой. Праздничный весенний набор.</p>
+        <p class="product-card__price">Цена: 2800 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Тюльпаны на 8 марта">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Тюльпаны на 8 марта">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 11: Микрофон (В наличии) -->
-                <article class="product-card" data-category="popular" data-price="5300" data-stock="true" data-sale="false">
-                    <button class="wishlist-btn" type="button" data-id="Микрофон" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #c5cae9;">
-                        <img src="images/pic11.png" alt="Микрофон" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">USB Микрофон</h3>
-                    <p class="product-card__description">Конденсаторный микрофон для стримов, записи видео и онлайн-встреч.</p>
-                    <p class="product-card__price">Цена: 5300 руб.</p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Микрофон">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Микрофон">Подробнее</button>
-                    </div>
-                </article>
+    <!-- Товар 12: Открытка (В наличии) -->
+    <article class="product-card" data-category="new" data-price="200" data-stock="true" data-sale="false">
+        <button class="wishlist-btn" type="button" data-id="Открытка" aria-label="В избранное">🤍</button>
+        <div class="product-card__image-wrapper" style="background-color: #fafafa;">
+            <img src="images/pic12.png" alt="Открытка" class="product-card__image">
+        </div>
+        <h3 class="product-card__title">Открытка к букету</h3>
+        <p class="product-card__description">Красивая открытка с вашим пожеланием. Идеальное дополнение к букету.</p>
+        <p class="product-card__price">Цена: 200 руб.</p>
+        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+            <button class="button button--primary product-card__button" type="button" data-product="Открытка">В корзину</button>
+            <button class="button button--secondary open-detail-btn" type="button" data-product="Открытка">Подробнее</button>
+        </div>
+    </article>
 
-                <!-- Товар 12: Подставка (В наличии) -->
-                <article class="product-card" data-category="new" data-price="1800" data-stock="true" data-sale="false">
-                    <button class="wishlist-btn" type="button" data-id="Подставка для ноутбука" aria-label="В избранное">🤍</button>
-                    <div class="product-card__image-wrapper" style="background-color: #f8bbd0;">
-                        <img src="images/pic12.png" alt="Подставка для ноутбука" class="product-card__image">
-                    </div>
-                    <h3 class="product-card__title">Подставка для ноутбука</h3>
-                    <p class="product-card__description">Алюминиевая подставка с регулировкой угла наклона. Улучшает охлаждение.</p>
-                    <p class="product-card__price">Цена: 1800 руб.</p>
-                    <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-                        <button class="button button--primary product-card__button" type="button" data-product="Подставка для ноутбука">В корзину</button>
-                        <button class="button button--secondary open-detail-btn" type="button" data-product="Подставка для ноутбука">Подробнее</button>
-                    </div>
-                </article>
-
-            </div>
+</div>
         </section>
     </section>
   </main>
@@ -370,10 +365,8 @@
             <li><a href="#">Главная</a></li>
             <li><a href="#">О нас</a></li>
             <li><a href="#">Каталог</a></li>
-            <li><a href="#">Карточки товаров</a></li>
             <li><a href="#">Контакты</a></li>
             <li><a href="#"></a>Корзина</li>
-            <li><a href="#"></a>Заказы</li>
         </ul>
         </div>
 

@@ -12,19 +12,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentProduct = null;
 
     // База характеристик (оставляем вашу)
-const productData = {
-        "Клавиатура": { specs: "<strong>Тип:</strong> Механическая<br><strong>Подсветка:</strong> RGB<br><strong>Переключатели:</strong> Red Switch<br><strong>Подключение:</strong> USB Type-C<br><strong>Гарантия:</strong> 12 месяцев" },
-        "Мышка": { specs: "<strong>Тип:</strong> Беспроводная<br><strong>Сенсор:</strong> Оптический 16000 DPI<br><strong>Питание:</strong> 2 батарейки AAA<br><strong>Кнопки:</strong> 6 программируемых<br><strong>Гарантия:</strong> 12 месяцев" },
-        "Зарядное устройство для ноутбука": { specs: "<strong>Мощность:</strong> 65 Вт<br><strong>Разъем:</strong> USB-C<br><strong>Защита:</strong> От перегрева<br><strong>Вес:</strong> 200 г<br><strong>Гарантия:</strong> 6 месяцев" },
-        "Наушники с микрофоном": { specs: "<strong>Тип:</strong> Накладные<br><strong>Микрофон:</strong> С шумоподавлением<br><strong>Подключение:</strong> Bluetooth 5.0<br><strong>Время работы:</strong> До 20 часов<br><strong>Гарантия:</strong> 12 месяцев" },
-        "Веб-камера Full HD": { specs: "<strong>Разрешение:</strong> 1080p (Full HD)<br><strong>Микрофон:</strong> Встроенный стерео<br><strong>Угол обзора:</strong> 90 градусов<br><strong>Гарантия:</strong> 12 месяцев" },
-        "Коврик для мыши": { specs: "<strong>Размер:</strong> 80×30 см<br><strong>Материал:</strong> Ткань + резина<br><strong>Края:</strong> Прошитые<br><strong>Гарантия:</strong> 3 месяца" },
-        "Монитор": { specs: "<strong>Диагональ:</strong> 24 дюйма<br><strong>Разрешение:</strong> 1920x1080 (Full HD)<br><strong>Матрица:</strong> IPS<br><strong>Частота:</strong> 75 Гц<br><strong>Гарантия:</strong> 24 месяца" },
-        "Системный блок": { specs: "<strong>Процессор:</strong> Intel Core i5<br><strong>ОЗУ:</strong> 16 ГБ<br><strong>Накопитель:</strong> SSD 512 ГБ<br><strong>ОС:</strong> Windows 11<br><strong>Гарантия:</strong> 12 месяцев" },
-        "Роутер": { specs: "<strong>Стандарт:</strong> Wi-Fi 6 (802.11ax)<br><strong>Диапазоны:</strong> 2.4 ГГц + 5 ГГц<br><strong>Скорость:</strong> До 3000 Мбит/с<br><strong>Порты:</strong> 4x LAN<br><strong>Гарантия:</strong> 12 месяцев" },
-        "Колонки": { specs: "<strong>Тип:</strong> 2.0<br><strong>Мощность:</strong> 20 Вт<br><strong>Частотный диапазон:</strong> 40 Гц – 20 кГц<br><strong>Подключение:</strong> 3.5 мм / USB<br><strong>Гарантия:</strong> 12 месяцев" },
-        "Микрофон": { specs: "<strong>Тип:</strong> Конденсаторный<br><strong>Подключение:</strong> USB<br><strong>Направленность:</strong> Кардиоида<br><strong>Частота дискретизации:</strong> 48 кГц<br><strong>Гарантия:</strong> 6 месяцев" },
-        "Подставка для ноутбука": { specs: "<strong>Материал:</strong> Алюминий<br><strong>Макс. диагональ:</strong> До 17 дюймов<br><strong>Регулировка:</strong> 6 уровней наклона<br><strong>Вес:</strong> 700 г<br><strong>Гарантия:</strong> 6 месяцев" },
+    const productData = {
+        "Букет роз": { specs: "<strong>Состав:</strong> 15 красных роз<br><strong>Упаковка:</strong> Крафт<br><strong>Высота:</strong> 50 см<br><strong>Стойкость:</strong> До 7 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Тюльпаны": { specs: "<strong>Состав:</strong> 25 тюльпанов<br><strong>Упаковка:</strong> Пленка/Крафт<br><strong>Высота:</strong> 40 см<br><strong>Стойкость:</strong> До 5 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Пионы в коробке": { specs: "<strong>Состав:</strong> 15 пионов<br><strong>Упаковка:</strong> Шляпная коробка<br><strong>Высота:</strong> 30 см<br><strong>Стойкость:</strong> До 5 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Подсолнухи": { specs: "<strong>Состав:</strong> 7 подсолнухов<br><strong>Упаковка:</strong> Крафт<br><strong>Высота:</strong> 60 см<br><strong>Стойкость:</strong> До 7 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Гортензии": { specs: "<strong>Состав:</strong> 3 ветки гортензии<br><strong>Упаковка:</strong> Крафт<br><strong>Высота:</strong> 45 см<br><strong>Стойкость:</strong> До 7 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Хризантемы": { specs: "<strong>Состав:</strong> 9 хризантем<br><strong>Упаковка:</strong> Пленка<br><strong>Высота:</strong> 50 см<br><strong>Стойкость:</strong> До 10 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Авторский букет": { specs: "<strong>Состав:</strong> Сезонные цветы<br><strong>Упаковка:</strong> Дизайнерская<br><strong>Высота:</strong> 55 см<br><strong>Стойкость:</strong> До 7 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Ромашки": { specs: "<strong>Состав:</strong> 15 ромашек<br><strong>Упаковка:</strong> Пленка<br><strong>Высота:</strong> 40 см<br><strong>Стойкость:</strong> До 5 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Орхидея": { specs: "<strong>Состав:</strong> Фаленопсис<br><strong>Упаковка:</strong> Керамический горшок<br><strong>Высота:</strong> 60 см<br><strong>Стойкость:</strong> До 3 месяцев<br><strong>Доставка:</strong> От 2 часов" },
+        "Свадебный букет": { specs: "<strong>Состав:</strong> Белые розы, эустома<br><strong>Упаковка:</strong> Атласная лента<br><strong>Высота:</strong> 35 см<br><strong>Стойкость:</strong> До 5 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Тюльпаны на 8 марта": { specs: "<strong>Состав:</strong> 15 тюльпанов, мимоза<br><strong>Упаковка:</strong> Крафт<br><strong>Высота:</strong> 40 см<br><strong>Стойкость:</strong> До 5 дней<br><strong>Доставка:</strong> От 2 часов" },
+        "Открытка": { specs: "<strong>Тип:</strong> Поздравительная<br><strong>Материал:</strong> Картон<br><strong>Размер:</strong> 10x15 см<br><strong>Дизайн:</strong> На выбор<br><strong>Доставка:</strong> От 2 часов" },
     };
 
     // Ищем кнопки "Подробнее" (мы дали им класс open-detail-btn)
@@ -41,14 +41,12 @@ const productData = {
             // Берем блок с ценой
             const priceBlock = card.querySelector('.product-card__price');
             let priceText = '';
-
-            // Если внутри блока есть тег span (зачеркнутая старая цена), берем текст после него
             if (priceBlock.querySelector('span')) {
-                priceText = priceBlock.lastChild.textContent.trim();
+                // Берем текст, который идет после <span> (актуальная цена)
+                priceText = priceBlock.childNodes[priceBlock.childNodes.length - 1].textContent.trim();
             } else {
                 priceText = priceBlock.textContent.trim();
             }
-            
             // Картинка
             const imgEl = card.querySelector('.product-card__image');
             const imgSrc = imgEl ? imgEl.getAttribute('src') : 'images/pic1.png';
@@ -65,9 +63,18 @@ const productData = {
             descEl.textContent = desc;
             priceEl.textContent = priceText;
             
-            // Характеристики (если есть в базе)
-            if (productData[name]) {
-                specsEl.innerHTML = productData[name].specs;
+            // Ищем характеристики по совпадению ключа
+            let foundSpecs = null;
+            for (let key in productData) {
+                // Если название товара содержит ключ из базы (или наоборот)
+                if (name.includes(key) || key.includes(name)) {
+                    foundSpecs = productData[key].specs;
+                    break;
+                }
+            }
+
+            if (foundSpecs) {
+                specsEl.innerHTML = foundSpecs;
             } else {
                 specsEl.innerHTML = "<em>Характеристики уточняются.</em>";
             }

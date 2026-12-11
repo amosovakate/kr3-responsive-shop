@@ -2,16 +2,16 @@
    1. Переменные проекта
    =============================== */
    
-   :root {
+:root {
   /* Основные цвета проекта */
-  --color-bg: #ffffff;
+  --color-bg: #fffbfb;          /* Очень светлый розоватый фон */
   --color-text: #222222;
   --color-muted: #666666;
-  --color-primary: #0057b8;
-  --color-primary-dark: #003f86;
-  --color-border: #dddddd;
-  --color-surface: #f7f7f7;
-  --color-surface-accent: #eef5ff;
+  --color-primary: #d81b60;     /* Насыщенный розовый (как у фуксии) */
+  --color-primary-dark: #ad1457;/* Темно-розовый для ховера */
+  --color-border: #f0e0e0;      /* Розовато-серый для границ */
+  --color-surface: #fff5f7;     /* Нежно-розовый фон для блоков */
+  --color-surface-accent: #fce4ec; /* Акцентный розовый (для бейджей) */
   --color-danger: #b00020;
   --color-success: #168a2f;
   --color-success-bg: #eefaf0;
@@ -31,7 +31,6 @@
 
   /* Размеры */
   --container-width: 1100px;
-
 }
  
 
@@ -48,7 +47,7 @@ body {
   font-family: Arial, sans-serif;
   line-height: 1.5;
   color: var(--color-text);
-  background-color: var(--color-bg);
+  background-color: var(--color-bg); /* <--- Светло-розовый фон */
 }
 
 
@@ -92,7 +91,12 @@ a:focus-visible {
 
 
 .site-header {
-  background-color: var(--color-surface);
+  background-color: rgba(255, 245, 247, 0.9); /* Полупрозрачный розовый */
+  backdrop-filter: blur(10px); /* Эффект размытия (как в iOS) */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(216, 27, 96, 0.05);
 }
 
 .site-header__inner {
@@ -733,43 +737,50 @@ main {
   background-color: #fff5f5;
 }
 
-/* Темная тема */
+/* Темная тема (с розовым уклоном) */
 body.dark-theme {
-  --color-bg: #121212;
-  --color-text: #e0e0e0;
-  --color-muted: #a0a0a0;
-  --color-primary: #64b5f6;
-  --color-primary-dark: #2196f3;
-  --color-border: #333333;
-  --color-surface: #1e1e1e;
-  --color-surface-accent: #2c2c2c;
-  --color-white: #121212;
+  --color-bg: #1a1115;          /* Очень темный бордово-коричневый фон */
+  --color-text: #fce4ec;        /* Светло-розовый текст */
+  --color-muted: #b0a0a5;       /* Пыльно-розовый для второстепенного текста */
+  --color-primary: #ff4081;     /* Яркий розовый акцент (как в Material Design) */
+  --color-primary-dark: #f50057;/* Темнее для ховера */
+  --color-border: #4a2c38;      /* Темно-розовая граница */
+  --color-surface: #2c1a22;     /* Темно-розовый для карточек и футера */
+  --color-surface-accent: #3d2530; /* Акцентный темно-розовый */
+  --color-white: #1a1115;       /* "Белый" (для инверсии) становится фоном */
+  
   background-color: var(--color-bg);
   color: var(--color-text);
 }
 
-/* Корректировка некоторых элементов для темной темы */
-body.dark-theme .site-header,
-body.dark-theme footer {
-  background-color: var(--color-surface);
+/* Корректировка карточек в темной теме */
+body.dark-theme .product-card {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
 }
 
-body.dark-theme .product-card,
-body.dark-theme .order-form {
-  background-color: var(--color-surface);
-  border-color: var(--color-border);
+body.dark-theme .product-card__image-wrapper {
+    background-color: var(--color-surface-accent) !important; /* Перекрываем инлайн-стили */
 }
 
+/* Поля ввода в темной теме */
 body.dark-theme .order-form__input,
 body.dark-theme .order-form__select,
 body.dark-theme .order-form__textarea {
-  background-color: #2c2c2c;
-  color: #ffffff;
-  border-color: #444;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border);
 }
 
+/* Кнопки в темной теме */
 body.dark-theme .button--primary {
-  color: #121212;
+    color: #1a1115; /* Темный текст на яркой кнопке */
+}
+
+/* Шапка и футер */
+body.dark-theme .site-header,
+body.dark-theme .site-footer {
+    background-color: var(--color-surface);
 }
 
 .theme-toggle {
@@ -1306,10 +1317,11 @@ body.dark-theme .button--primary {
 /* --- Общие стили --- */
 .site-footer {
   width: 100%;
-  background-color: #f4f4f4;
-  padding: 50px 0;
+  background-color: var(--color-surface); /* Нежно-розовый */
+  padding: 60px 0;
+  color: var(--text-main);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #1a1a1a;
+  border-top: 1px solid var(--color-border);
 }
 
 /* --- СЕТКА ДЛЯ ТРЕХ КОЛОНОК --- */
@@ -1534,10 +1546,9 @@ body.dark-theme .review-card__date {
 /* ===============================
    Блок "О нас / Наша миссия"
    =============================== */
-
 .about-section {
-  padding: var(--space-xl) 0;
-  margin-bottom: var(--space-xl);
+    padding: 20px 0; /* Было больше */
+    margin-bottom: 20px;
 }
 
 .about-container {
@@ -1549,19 +1560,20 @@ body.dark-theme .review-card__date {
 
 /* --- Левая часть: Картинка --- */
 .about-image-wrapper {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden; /* Чтобы картинка не вылезала за скругления */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  height: 100%;
-  min-height: 400px; /* Минимальная высота, чтобы блок не схлопывался */
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    height: 100%;
+    min-height: 300px; /* <--- Было 400px, ставим 300px */
 }
 
 .about-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Картинка заполняет блок, не искажаясь */
-  display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Заполняет блок, обрезая лишнее */
+    object-position: center top; /* Центрируем по верху, чтобы лица не обрезались */
+    display: block;
 }
 
 /* --- Правая часть: Текст --- */
@@ -2179,4 +2191,104 @@ body.dark-theme .review-card__date {
     max-height: 100%;
     object-fit: contain;
     display: block;
+}
+.product-card__image {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Вписываем картинку целиком, без обрезки */
+  display: block;
+}
+.product-card__image-wrapper {
+  width: 100%;
+  height: 180px; /* Фиксированная высота */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-md);
+  overflow: hidden;
+  background-color: #f4f4f4; /* Светлый фон для прозрачных картинок */
+}
+/* ===============================
+   Красивые отзывы
+   =============================== */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.review-card {
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.review-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.review-card__avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.review-card__name {
+  margin: 0 0 5px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #222;
+}
+
+.review-card__text {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 20px 0;
+  flex-grow: 1;
+}
+
+.review-card__date {
+  display: block;
+  margin-top: auto;
+  font-size: 13px;
+  color: #aaa;
+}
+/* Логотип в темной теме */
+body.dark-theme .logo {
+    color: #fce4ec; /* Светло-розовый цвет, чтобы было видно */
+}
+
+/* Иконка цветка (если нужно оставить её яркой) */
+body.dark-theme .logo-icon {
+    color: #ff4081; /* Яркий розовый для акцента */
+}
+/* Розовая кнопка "Добавить в корзину" */
+.product-card__button {
+    background-color: var(--color-primary); /* Розовый цвет */
+    color: #ffffff; /* Белый текст */
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.product-card__button:hover {
+    background-color: var(--color-primary-dark); /* Темно-розовый при наведении */
 }

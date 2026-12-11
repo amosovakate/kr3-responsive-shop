@@ -216,34 +216,33 @@
             <h2>Вам может понравиться</h2>
             <div class="products-grid">
                 
-                <!-- Карточка 1: Клавиатура -->
+                <!-- Карточка 1: Букет роз -->
                 <article class="product-card">
-                    <div class="product-card__image-wrapper" style="background-color: #e3f2fd;">
-                        <img src="images/pic1.png" alt="Клавиатура" class="product-card__image">
+                    <div class="product-card__image-wrapper" style="background-color: #ffebee;">
+                        <img src="images/pic1.png" alt="Букет роз" class="product-card__image">
                     </div>
-                    <h3 class="product-card__title">Клавиатура</h3>
+                    <h3 class="product-card__title">Букет роз «Классика»</h3>
                     <p class="product-card__price">Цена: 3500 руб.</p>
-                    <!-- ВОТ ТУТ ИСПРАВЛЕНИЕ: обычная ссылка на каталог, без класса кнопки -->
                     <a href="catalog.html" class="button button--secondary" style="text-align: center; margin-top: auto;">В каталог</a>
                 </article>
                 
-                <!-- Карточка 2: Наушники -->
+                <!-- Карточка 2: Подсолнухи -->
                 <article class="product-card">
-                    <div class="product-card__image-wrapper" style="background-color: #e8eaf6;">
-                        <img src="images/pic4.png" alt="Наушники" class="product-card__image">
+                    <div class="product-card__image-wrapper" style="background-color: #fffde7;">
+                        <img src="images/pic4.png" alt="Подсолнухи" class="product-card__image">
                     </div>
-                    <h3 class="product-card__title">Наушники</h3>
-                    <p class="product-card__price">Цена: 3200 руб.</p>
+                    <h3 class="product-card__title">Подсолнухи «Солнце»</h3>
+                    <p class="product-card__price">Цена: 1800 руб.</p>
                     <a href="catalog.html" class="button button--secondary" style="text-align: center; margin-top: auto;">В каталог</a>
                 </article>
 
-                <!-- Карточка 3: Коврик -->
+                <!-- Карточка 3: Хризантемы -->
                 <article class="product-card">
-                    <div class="product-card__image-wrapper" style="background-color: #fce4ec;">
-                        <img src="images/pic6.png" alt="Коврик" class="product-card__image">
+                    <div class="product-card__image-wrapper" style="background-color: #fff8e1;">
+                        <img src="images/pic6.png" alt="Хризантемы" class="product-card__image">
                     </div>
-                    <h3 class="product-card__title">Коврик для мыши</h3>
-                    <p class="product-card__price">Цена: 600 руб.</p>
+                    <h3 class="product-card__title">Хризантемы «Осень»</h3>
+                    <p class="product-card__price">Цена: 1500 руб.</p>
                     <a href="catalog.html" class="button button--secondary" style="text-align: center; margin-top: auto;">В каталог</a>
                 </article>
 
@@ -251,28 +250,48 @@
         </section>
 
         <!-- 5. БЛОК "ОПЛАТА И ДОСТАВКА" (Третий экран) -->
-        <section class="section" style="margin-top: 60px; padding: 40px; background: var(--color-surface-accent); border-radius: var(--radius-lg);">
-            <h2 style="text-align: center; margin-bottom: 40px;">Удобная оплата и доставка</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+        <!-- БЛОК "УДОБНАЯ ОПЛАТА И ДОСТАВКА" -->
+        <section class="section" style="margin-top: 60px; padding: 40px; background: var(--color-surface); border-radius: var(--radius-lg);">
+            <h2 style="text-align: center; margin-bottom: 40px; color: var(--color-text);">Почему выбирают нас</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: center;">
                 
-                <div style="text-align: center;">
-                    <div style="font-size: 40px; margin-bottom: 15px;">💳</div>
-                    <h3 style="font-size: 18px; margin-bottom: 10px;">Безопасная оплата</h3>
-                    <p style="color: var(--color-muted); font-size: 14px; margin: 0;">Оплачивайте картой онлайн или при получении. Все транзакции защищены.</p>
+                <!-- Карточка 1 -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                    <div style="width: 60px; height: 60px; background: #e3f2fd; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0057b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    </div>
+                    <h3 style="margin: 0; font-size: 18px; color: var(--color-text);">Безопасная оплата</h3>
+                    <p style="margin: 0; color: var(--color-muted); font-size: 14px; line-height: 1.5; max-width: 250px;">
+                        Оплачивайте картой онлайн или при получении. Все транзакции защищены.
+                    </p>
                 </div>
 
-                <div style="text-align: center;">
-                    <div style="font-size: 40px; margin-bottom: 15px;">🚚</div>
-                    <h3 style="font-size: 18px; margin-bottom: 10px;">Быстрая доставка</h3>
-                    <p style="color: var(--color-muted); font-size: 14px; margin: 0;">Курьером до двери или в пункт выдачи. Отслеживание на каждом этапе.</p>
+                <!-- Карточка 2 -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                    <div style="width: 60px; height: 60px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#168a2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <h3 style="margin: 0; font-size: 18px; color: var(--color-text);">Быстрая доставка</h3>
+                    <p style="margin: 0; color: var(--color-muted); font-size: 14px; line-height: 1.5; max-width: 250px;">
+                        Курьером до двери или в пункт выдачи. Отслеживание на каждом этапе.
+                    </p>
                 </div>
 
-                <div style="text-align: center;">
-                    <div style="font-size: 40px; margin-bottom: 15px;">🛡️</div>
-                    <h3 style="font-size: 18px; margin-bottom: 10px;">Гарантия возврата</h3>
-                    <p style="color: var(--color-muted); font-size: 14px; margin: 0;">Если товар не подошел, вы можете вернуть его в течение 14 дней.</p>
+                <!-- Карточка 3 -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                    <div style="width: 60px; height: 60px; background: #fff3e0; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f57c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3 style="margin: 0; font-size: 18px; color: var(--color-text);">Гарантия свежести</h3>
+                    <p style="margin: 0; color: var(--color-muted); font-size: 14px; line-height: 1.5; max-width: 250px;">
+                        Если букет потерял вид при получении, мы заменим его или вернем деньги.
+                    </p>
                 </div>
 
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="catalog.html" class="button button--primary" style="padding: 12px 30px; font-size: 16px;">Перейти к покупкам</a>
             </div>
         </section>
 
@@ -299,10 +318,8 @@
             <li><a href="#">Главная</a></li>
             <li><a href="#">О нас</a></li>
             <li><a href="#">Каталог</a></li>
-            <li><a href="#">Карточки товаров</a></li>
             <li><a href="#">Контакты</a></li>
             <li><a href="#"></a>Корзина</li>
-            <li><a href="#"></a>Заказы</li>
         </ul>
         </div>
 

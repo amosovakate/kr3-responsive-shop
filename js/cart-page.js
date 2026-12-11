@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (promoButton && promoInput) {
         promoButton.addEventListener('click', () => {
             const code = promoInput.value.trim().toUpperCase();
-            if (code === 'SHOPLY10') {
+            if (code === 'FLEUR10') {
                 discountPercent = 10;
                 localStorage.setItem('shoply-discount', discountPercent);
                 showNotification('Промокод применен! Скидка 10%');
