@@ -12,14 +12,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const wishlistItemsContainer = document.getElementById('wishlist-items-container');
     const wishlistEmptyMsg = document.getElementById('wishlist-empty-msg');
 
-    // База данных товаров (чтобы окно знало картинки и цены)
+    // База данных товаров (для отображения в избранном)
     const productsDB = {
-        "Клавиатура": { price: "3500 руб.", img: "images/pic1.png" },
-        "Мышка": { price: "1200 руб.", img: "images/pic2.png" },
-        "Зарядное устройство": { price: "2800 руб.", img: "images/pic3.png" },
-        "Наушники": { price: "3200 руб.", img: "images/pic4.png" },
-        "Веб-камера": { price: "2400 руб.", img: "images/pic5.png" },
-        "Коврик для мыши": { price: "600 руб.", img: "images/pic6.png" }
+        "Букет роз": { price: "3500 руб.", img: "images/pic1.png" },
+        "Тюльпаны": { price: "2200 руб.", img: "images/pic2.png" },
+        "Пионы в коробке": { price: "4800 руб.", img: "images/pic3.png" },
+        "Подсолнухи": { price: "1800 руб.", img: "images/pic4.png" },
+        "Монобукет гортензий": { price: "3900 руб.", img: "images/pic5.png" },
+        "Хризантемы": { price: "1500 руб.", img: "images/pic6.png" },
+        "Авторский букет": { price: "5200 руб.", img: "images/pic7.png" },
+        "Букет ромашек «Летний»": { price: "1200 руб.", img: "images/pic8.png" },
+        "Орхидея": { price: "2500 руб.", img: "images/pic9.png" },
+        "Свадебный букет": { price: "6000 руб.", img: "images/pic10.png" },
+        "Тюльпаны на 8 марта": { price: "2800 руб.", img: "images/pic11.png" },
+        "Открытка": { price: "200 руб.", img: "images/pic12.png" }
     };
 
     // 1. Обновление счетчика
