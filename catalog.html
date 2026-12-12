@@ -75,69 +75,66 @@
     </section>
 
     <section class="catalog-layout">
-        <aside class="catalog-filters">
-            <h2>Фильтры</h2>
+        <aside class="catalog-filters" style="background: var(--color-surface); border-radius: var(--radius-lg); padding: 25px; border: 1px solid var(--color-border); box-shadow: 0 4px 15px rgba(216, 27, 96, 0.03);">
+            <h2 style="font-size: 22px; margin-top: 0; margin-bottom: 20px; color: var(--color-text);">Подобрать букет</h2>
 
             <form class="filters-form" action="#" method="get" id="filters-form">
                 
                 <!-- Кнопка сброса -->
-                <button type="reset" class="button button--secondary" id="reset-filters" style="width: 100%; margin-bottom: 20px;">
-                    Сбросить все
+                <button type="reset" class="button button--secondary" id="reset-filters" style="width: 100%; margin-bottom: 25px; border-radius: 20px; padding: 10px; border-color: var(--color-primary); color: var(--color-primary);">
+                    Сбросить всё
                 </button>
 
-                <!-- Блок Категория -->
-                <fieldset>
-                    <legend>Категория</legend>
-                    <label>
-                        <input type="checkbox" name="category" value="all" id="cat-all">
-                        Все товары
+                <!-- Блок Повод (вместо Категории) -->
+                <fieldset style="border: none; padding: 0; margin: 0 0 25px 0;">
+                    <legend style="font-weight: 700; font-size: 16px; margin-bottom: 15px; color: var(--color-text);">По поводу</legend>
+                    
+                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; font-size: 15px;">
+                        <input type="checkbox" name="category" value="popular" id="cat-popular" style="accent-color: var(--color-primary);">
+                        Для любимых
                     </label>
-                    <label>
-                        <input type="checkbox" name="category" value="popular" id="cat-popular">
-                        Популярные
-                    </label>
-                    <label>
-                        <input type="checkbox" name="category" value="new" id="cat-new">
-                        Новинки
+                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; font-size: 15px;">
+                        <input type="checkbox" name="category" value="new" id="cat-new" style="accent-color: var(--color-primary);">
+                        Новинки сезона
                     </label>
                 </fieldset>
 
-                <!-- НОВЫЙ БЛОК: Сортировка -->
-                <fieldset>
-                    <legend>Сортировка</legend>
-                    <label for="sort-select" style="display: block; margin-bottom: 8px; font-size: 14px;">Сортировать по:</label>
-                    <select id="sort-select" name="sort" class="order-form__select" style="width: 100%; padding: 8px; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+                <!-- Блок Настроение (вместо Сортировки) -->
+                <fieldset style="border: none; padding: 0; margin: 0 0 25px 0;">
+                    <legend style="font-weight: 700; font-size: 16px; margin-bottom: 15px; color: var(--color-text);">Настроение</legend>
+                    <label for="sort-select" style="display: block; margin-bottom: 10px; font-size: 14px; color: var(--color-muted);">Сортировать по:</label>
+                    <select id="sort-select" name="sort" class="order-form__select" style="width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 12px; background: #fff; color: var(--color-text);">
                         <option value="default">По умолчанию</option>
-                        <option value="price-asc">Сначала дешевые</option>
-                        <option value="price-desc">Сначала дорогие</option>
+                        <option value="price-asc">Сначала недорогие</option>
+                        <option value="price-desc">Сначала роскошные</option>
                         <option value="name">По названию (А-Я)</option>
                     </select>
                 </fieldset>
 
-                <!-- НОВЫЙ БЛОК: Наличие -->
-                <fieldset>
-                    <legend>Наличие</legend>
-                    <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer;">
-                        <input type="checkbox" id="in-stock" name="in-stock">
-                        Только в наличии
+                <!-- Блок Особенности (вместо Наличия) -->
+                <fieldset style="border: none; padding: 0; margin: 0 0 25px 0;">
+                    <legend style="font-weight: 700; font-size: 16px; margin-bottom: 15px; color: var(--color-text);">Особенности</legend>
+                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; font-size: 15px;">
+                        <input type="checkbox" id="in-stock" name="in-stock" style="accent-color: var(--color-primary);">
+                        В наличии
                     </label>
-                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--color-muted);">
-                        <input type="checkbox" id="on-sale" name="on-sale" disabled>
+                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; font-size: 15px; color: var(--color-muted);">
+                        <input type="checkbox" id="on-sale" name="on-sale" disabled style="accent-color: var(--color-primary);">
                         Со скидкой
                     </label>
                 </fieldset>
 
                 <!-- Блок Цена -->
-                <fieldset>
-                    <legend>Цена, руб.</legend>
+                <fieldset style="border: none; padding: 0; margin: 0 0 25px 0;">
+                    <legend style="font-weight: 700; font-size: 16px; margin-bottom: 15px; color: var(--color-text);">Бюджет, руб.</legend>
                     <div style="display: flex; gap: 10px; align-items: center;">
-                        <input id="price-from" name="price-from" type="number" min="0" placeholder="От" style="width: 100%; padding: 8px; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
-                        <span>—</span>
-                        <input id="price-to" name="price-to" type="number" min="0" placeholder="До" style="width: 100%; padding: 8px; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+                        <input id="price-from" name="price-from" type="number" min="0" placeholder="От" style="width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 12px;">
+                        <span style="color: var(--color-muted);">—</span>
+                        <input id="price-to" name="price-to" type="number" min="0" placeholder="До" style="width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 12px;">
                     </div>
                 </fieldset>
 
-                <button class="button button--primary" type="submit" style="width: 100%; padding: 10px; margin-top: 10px;">Применить</button>
+                <button class="button button--primary" type="submit" style="width: 100%; padding: 12px; border-radius: 20px; font-weight: 600; font-size: 16px;">Подобрать</button>
             </form>
         </aside>
 
@@ -149,197 +146,197 @@
               <input type="text" id="search-input" placeholder="Поиск по товарам..." aria-label="Поиск по сайту" style="flex-grow: 1; border: none; background: transparent; outline: none; font-size: 14px; padding: 5px 0;">
               <button type="button" id="search-btn" aria-label="Найти" style="background: none; border: none; cursor: pointer; font-size: 16px; color: var(--color-muted);">🔍</button>
           </div>
-<div class="products-grid">
-    
-    <!-- Товар 1: Букет роз (В наличии, СО СКИДКОЙ) -->
-    <article class="product-card" data-category="popular" data-price="3500" data-stock="true" data-sale="true">
-        <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-15%</div>
-        <button class="wishlist-btn" type="button" data-id="Букет роз" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #ffebee;">
-            <img src="images/pic1.png" alt="Букет роз" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Букет роз «Классика»</h3>
-        <p class="product-card__description">15 красных роз с зеленью в крафтовой упаковке. Идеальный подарок для любого повода.</p>
-        <p class="product-card__price">
-            <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">4000 руб.</span>
-            3500 руб.
-        </p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Букет роз">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Букет роз">Подробнее</button>
-        </div>
-    </article>
+    <div class="products-grid">
+        
+        <!-- Товар 1: Букет роз (В наличии, СО СКИДКОЙ) -->
+        <article class="product-card" data-category="popular" data-price="3500" data-stock="true" data-sale="true">
+            <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-15%</div>
+            <button class="wishlist-btn" type="button" data-id="Букет роз" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #ffebee;">
+                <img src="images/pic1.png" alt="Букет из 15 красных роз в крафтовой упаковке, высота 50 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Букет роз «Классика»</h3>
+            <p class="product-card__description">15 красных роз с зеленью в крафтовой упаковке. Идеальный подарок для любого повода.</p>
+            <p class="product-card__price">
+                <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">4000 руб.</span>
+                3500 руб.
+            </p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Букет роз">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Букет роз">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 2: Тюльпаны (В наличии) -->
-    <article class="product-card" data-category="popular" data-price="2200" data-stock="true" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Тюльпаны" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #fff3e0;">
-            <img src="images/pic2.png" alt="Тюльпаны" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Тюльпаны «Весна»</h3>
-        <p class="product-card__description">25 ярких тюльпанов разных оттенков. Символ пробуждения и радости.</p>
-        <p class="product-card__price">Цена: 2200 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Тюльпаны">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Тюльпаны">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 2: Тюльпаны (В наличии) -->
+        <article class="product-card" data-category="popular" data-price="2200" data-stock="true" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Тюльпаны" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #fff3e0;">
+                <img src="images/pic2.png" alt="Букет из 25 тюльпанов в пленке или крафте, высота 40 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Тюльпаны «Весна»</h3>
+            <p class="product-card__description">25 ярких тюльпанов разных оттенков. Символ пробуждения и радости.</p>
+            <p class="product-card__price">Цена: 2200 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Тюльпаны">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Тюльпаны">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 3: Пионы в коробке (В наличии, СО СКИДКОЙ) -->
-    <article class="product-card" data-category="new" data-price="4800" data-stock="true" data-sale="true">
-        <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-10%</div>
-        <button class="wishlist-btn" type="button" data-id="Пионы в коробке" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #fce4ec;">
-            <img src="images/pic3.png" alt="Пионы в коробке" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Пионы в коробке «Нежность»</h3>
-        <p class="product-card__description">Розовые пионы в элегантной шляпной коробке. Роскошный подарок для особого случая.</p>
-        <p class="product-card__price">
-            <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">5300 руб.</span>
-            4800 руб.
-        </p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Пионы в коробке">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Пионы в коробке">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 3: Пионы в коробке (В наличии, СО СКИДКОЙ) -->
+        <article class="product-card" data-category="new" data-price="4800" data-stock="true" data-sale="true">
+            <div class="product-card__badge" style="position: absolute; top: 10px; left: 10px; background: #b00020; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 2; font-weight: bold;">-10%</div>
+            <button class="wishlist-btn" type="button" data-id="Пионы в коробке" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #fce4ec;">
+                <img src="images/pic3.png" alt="15 пионов в шляпной коробке, высота 30 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Пионы в коробке «Нежность»</h3>
+            <p class="product-card__description">Розовые пионы в элегантной шляпной коробке. Роскошный подарок для особого случая.</p>
+            <p class="product-card__price">
+                <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">5300 руб.</span>
+                4800 руб.
+            </p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Пионы в коробке">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Пионы в коробке">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 4: Подсолнухи (В наличии) -->
-    <article class="product-card" data-category="new" data-price="1800" data-stock="true" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Подсолнухи" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #fffde7;">
-            <img src="images/pic4.png" alt="Подсолнухи" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Подсолнухи «Солнце»</h3>
-        <p class="product-card__description">7 солнечных подсолнухов. Поднимут настроение даже в самый пасмурный день.</p>
-        <p class="product-card__price">Цена: 1800 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Подсолнухи">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Подсолнухи">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 4: Подсолнухи (В наличии) -->
+        <article class="product-card" data-price="1800" data-stock="true" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Подсолнухи" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #fffde7;">
+                <img src="images/pic4.png" alt="Букет из 7 подсолнухов в крафтовой упаковке, высота 60 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Подсолнухи «Солнце»</h3>
+            <p class="product-card__description">7 солнечных подсолнухов. Поднимут настроение даже в самый пасмурный день.</p>
+            <p class="product-card__price">Цена: 1800 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Подсолнухи">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Подсолнухи">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 5: Гортензии (НЕТ в наличии) -->
-    <article class="product-card" data-category="popular" data-price="3900" data-stock="false" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Гортензии" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #e8eaf6;">
-            <img src="images/pic5.png" alt="Гортензии" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Монобукет гортензий</h3>
-        <p class="product-card__description">Белые гортензии в стильной упаковке. Нежный и воздушный букет.</p>
-        <p class="product-card__price">Цена: 3900 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Гортензии">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 5: Гортензии (НЕТ в наличии) -->
+        <article class="product-card" data-price="3900" data-stock="false" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Гортензии" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #e8eaf6;">
+                <img src="images/pic5.png" alt="Монобукет из 3 веток гортензии в крафте, высота 45 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Монобукет гортензий</h3>
+            <p class="product-card__description">Белые гортензии в стильной упаковке. Нежный и воздушный букет.</p>
+            <p class="product-card__price">Цена: 3900 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Гортензии">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 6: Хризантемы (В наличии) -->
-    <article class="product-card" data-category="new" data-price="1500" data-stock="true" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Хризантемы" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #fff8e1;">
-            <img src="images/pic6.png" alt="Хризантемы" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Хризантемы «Осень»</h3>
-        <p class="product-card__description">Микс из осенних хризантем. Долго стоят и радуют глаз.</p>
-        <p class="product-card__price">Цена: 1500 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Хризантемы">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Хризантемы">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 6: Хризантемы (В наличии) -->
+        <article class="product-card" data-category="new" data-price="1500" data-stock="true" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Хризантемы" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #fff8e1;">
+                <img src="images/pic6.png" alt="Букет из 9 хризантем в пленке, высота 50 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Хризантемы «Осень»</h3>
+            <p class="product-card__description">Микс из осенних хризантем. Долго стоят и радуют глаз.</p>
+            <p class="product-card__price">Цена: 1500 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Хризантемы">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Хризантемы">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 7: Авторский букет (В наличии) -->
-    <article class="product-card" data-category="popular" data-price="5200" data-stock="true" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Авторский букет" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #f3e5f5;">
-            <img src="images/pic7.png" alt="Авторский букет" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Авторский букет «Флорист»</h3>
-        <p class="product-card__description">Сезонные цветы в уникальной композиции от нашего флориста.</p>
-        <p class="product-card__price">Цена: 5200 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Авторский букет">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Авторский букет">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 7: Авторский букет (В наличии) -->
+        <article class="product-card" data-category="popular" data-price="5200" data-stock="true" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Авторский букет" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #f3e5f5;">
+                <img src="images/pic7.png" alt="Авторский букет из сезонных цветов в дизайнерской упаковке, высота 55 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Авторский букет «Флорист»</h3>
+            <p class="product-card__description">Сезонные цветы в уникальной композиции от нашего флориста.</p>
+            <p class="product-card__price">Цена: 5200 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Авторский букет">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Авторский букет">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 8: Ромашки (В наличии) -->
-    <article class="product-card" data-category="new" data-price="1200" data-stock="true" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Ромашки" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #f1f8e9;">
-            <img src="images/pic8.png" alt="Ромашки" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Букет ромашек «Летний»</h3>
-        <p class="product-card__description">Полевые ромашки. Простота и очарование лета.</p>
-        <p class="product-card__price">Цена: 1200 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Ромашки">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Ромашки">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 8: Ромашки (В наличии) -->
+        <article class="product-card" data-price="1200" data-stock="true" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Ромашки" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #f1f8e9;">
+                <img src="images/pic8.png" alt="Букет из 15 ромашек в пленке, высота 40 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Букет ромашек «Летний»</h3>
+            <p class="product-card__description">Полевые ромашки. Простота и очарование лета.</p>
+            <p class="product-card__price">Цена: 1200 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Ромашки">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Ромашки">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 9: Орхидея (НЕТ в наличии) -->
-    <article class="product-card" data-category="new" data-price="2500" data-stock="false" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Орхидея" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #e0f2f1;">
-            <img src="images/pic9.png" alt="Орхидея" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Орхидея в горшке</h3>
-        <p class="product-card__description">Фаленопсис в керамическом горшке. Живет и цветет долгие месяцы.</p>
-        <p class="product-card__price">Цена: 2500 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Орхидея">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 9: Орхидея (НЕТ в наличии) -->
+        <article class="product-card" data-price="2500" data-stock="false" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Орхидея" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #e0f2f1;">
+                <img src="images/pic9.png" alt="Орхидея фаленопсис в керамическом горшке, высота 60 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Орхидея в горшке</h3>
+            <p class="product-card__description">Фаленопсис в керамическом горшке. Живет и цветет долгие месяцы.</p>
+            <p class="product-card__price">Цена: 2500 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" style="background: #ccc; color: #666; cursor: not-allowed; pointer-events: none;">Нет в наличии</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Орхидея">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 10: Свадебный букет (В наличии) -->
-    <article class="product-card" data-category="popular" data-price="6000" data-stock="true" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Свадебный букет" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #f9fbe7;">
-            <img src="images/pic10.png" alt="Свадебный букет" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Свадебный букет «Белый»</h3>
-        <p class="product-card__description">Белые розы и эустома для самого важного дня.</p>
-        <p class="product-card__price">Цена: 6000 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Свадебный букет">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Свадебный букет">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 10: Свадебный букет (В наличии) -->
+        <article class="product-card" data-price="6000" data-stock="true" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Свадебный букет" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #f9fbe7;">
+                <img src="images/pic10.png" alt="Свадебный букет из белых роз и эустомы с атласной лентой, высота 35 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Свадебный букет «Белый»</h3>
+            <p class="product-card__description">Белые розы и эустома для самого важного дня.</p>
+            <p class="product-card__price">Цена: 6000 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Свадебный букет">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Свадебный букет">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 11: Тюльпаны на 8 марта (В наличии) -->
-    <article class="product-card" data-category="new" data-price="2800" data-stock="true" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Тюльпаны на 8 марта" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #fff1f0;">
-            <img src="images/pic11.png" alt="Тюльпаны на 8 марта" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Букет на 8 Марта «Тюльпаны»</h3>
-        <p class="product-card__description">Красные тюльпаны с мимозой. Праздничный весенний набор.</p>
-        <p class="product-card__price">Цена: 2800 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Тюльпаны на 8 марта">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Тюльпаны на 8 марта">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 11: Тюльпаны на 8 марта (В наличии) -->
+        <article class="product-card" data-category="new" data-price="2800" data-stock="true" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Тюльпаны на 8 марта" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #fff1f0;">
+                <img src="images/pic11.png" alt="Букет из 15 тюльпанов с мимозой в крафте, высота 40 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Букет на 8 Марта «Тюльпаны»</h3>
+            <p class="product-card__description">Красные тюльпаны с мимозой. Праздничный весенний набор.</p>
+            <p class="product-card__price">Цена: 2800 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Тюльпаны на 8 марта">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Тюльпаны на 8 марта">Подробнее</button>
+            </div>
+        </article>
 
-    <!-- Товар 12: Открытка (В наличии) -->
-    <article class="product-card" data-category="new" data-price="200" data-stock="true" data-sale="false">
-        <button class="wishlist-btn" type="button" data-id="Открытка" aria-label="В избранное">🤍</button>
-        <div class="product-card__image-wrapper" style="background-color: #fafafa;">
-            <img src="images/pic12.png" alt="Открытка" class="product-card__image">
-        </div>
-        <h3 class="product-card__title">Открытка к букету</h3>
-        <p class="product-card__description">Красивая открытка с вашим пожеланием. Идеальное дополнение к букету.</p>
-        <p class="product-card__price">Цена: 200 руб.</p>
-        <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
-            <button class="button button--primary product-card__button" type="button" data-product="Открытка">В корзину</button>
-            <button class="button button--secondary open-detail-btn" type="button" data-product="Открытка">Подробнее</button>
-        </div>
-    </article>
+        <!-- Товар 12: Открытка (В наличии) -->
+        <article class="product-card" data-price="200" data-stock="true" data-sale="false">
+            <button class="wishlist-btn" type="button" data-id="Открытка" aria-label="В избранное">🤍</button>
+            <div class="product-card__image-wrapper" style="background-color: #fafafa;">
+                <img src="images/pic12.png" alt="Поздравительная открытка из картона размером 10 на 15 см" class="product-card__image">
+            </div>
+            <h3 class="product-card__title">Открытка к букету</h3>
+            <p class="product-card__description">Красивая открытка с вашим пожеланием. Идеальное дополнение к букету.</p>
+            <p class="product-card__price">Цена: 200 руб.</p>
+            <div class="product-card__actions" style="display: flex; gap: 10px; margin-top: auto;">
+                <button class="button button--primary product-card__button" type="button" data-product="Открытка">В корзину</button>
+                <button class="button button--secondary open-detail-btn" type="button" data-product="Открытка">Подробнее</button>
+            </div>
+        </article>
 
-</div>
+    </div>
         </section>
     </section>
   </main>

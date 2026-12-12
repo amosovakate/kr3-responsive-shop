@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sortSelect = document.getElementById('sort-select');
     const resetBtn = document.getElementById('reset-filters');
     
-    // Новые элементы фильтров
+    // Элементы фильтров
     const inStockCheckbox = document.getElementById('in-stock');
     const onSaleCheckbox = document.getElementById('on-sale');
     
@@ -14,11 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const productCards = Array.from(document.querySelectorAll('.product-card'));
 
     function applyFiltersAndSort() {
-        // 1. Категории
+        // 1. Категории (собираем только отмеченные)
         const selectedCategories = Array.from(categoryCheckboxes)
-            .filter(cb => cb.checked && cb.value !== 'all')
+            .filter(cb => cb.checked)
             .map(cb => cb.value);
-        const isAllChecked = document.getElementById('cat-all').checked;
 
         // 2. Цена
         const minPrice = priceFrom.value ? parseInt(priceFrom.value) : 0;
@@ -35,8 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const cardStock = card.getAttribute('data-stock') === 'true';
             const cardSale = card.getAttribute('data-sale') === 'true';
 
-            // Категория
-            if (!isAllChecked && selectedCategories.length > 0 && !selectedCategories.includes(cardCategory)) return false;
+            // Категория (если выбрана хотя бы одна)
+            if (selectedCategories.length > 0 && !selectedCategories.includes(cardCategory)) return false;
             
             // Цена
             if (cardPrice < minPrice || cardPrice > maxPrice) return false;
@@ -67,36 +66,38 @@ document.addEventListener('DOMContentLoaded', () => {
         // 6. Отображение
         productCards.forEach(card => card.style.display = 'none');
         visibleCards.forEach(card => {
-            card.style.display = 'flex'; // У вас карточки flex
+            card.style.display = 'flex'; // Карточки у нас flex
             productsGrid.appendChild(card);
         });
     }
 
-    // Обработчики событий
-    form.addEventListener('change', (e) => {
-        if (e.target.id === 'cat-all') {
-            categoryCheckboxes.forEach(cb => { if (cb.id !== 'cat-all') cb.checked = false; });
-        } else if (e.target.name === 'category' && e.target.id !== 'cat-all') {
-            document.getElementById('cat-all').checked = false;
-        }
+    // --- Обработчики событий ---
+    
+    // При любом изменении в форме (чекбоксы, селекты, инпуты)
+    form.addEventListener('change', () => {
         applyFiltersAndSort();
     });
 
-    // Включаем чекбокс "Со скидкой"
+    // Разблокируем чекбокс "Со скидкой" (если он был disabled в HTML)
     if (onSaleCheckbox) {
-        onSaleCheckbox.disabled = false; // Разблокируем его
+        onSaleCheckbox.disabled = false;
     }
 
+    // Сортировка
     sortSelect.addEventListener('change', applyFiltersAndSort);
 
+    // Кнопка "Подобрать"
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         applyFiltersAndSort();
     });
 
+    // Кнопка "Сбросить всё"
     resetBtn.addEventListener('click', () => {
+        // Сброс происходит автоматически из-за type="reset", но нам нужно подождать тик
         setTimeout(() => applyFiltersAndSort(), 10);
     });
 
+    // Первичный запуск (чтобы товары выстроились по порядку)
     applyFiltersAndSort();
 });
