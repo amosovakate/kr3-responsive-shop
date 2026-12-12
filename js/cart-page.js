@@ -94,7 +94,6 @@ document.addEventListener('DOMContentLoaded', () => {
             itemsTotal += item.price;
             const row = document.createElement('div');
             row.className = 'product-row';
-            row.style.gridTemplateColumns = '120px 1fr auto'; 
             row.style.padding = '15px';
 
             row.innerHTML = `

@@ -1,5 +1,5 @@
 /* =========================================================
-   Базовые правила (Mobile First)
+   Базовые правила
    ========================================================= */
 img, video {
     max-width: 100%;
@@ -7,107 +7,415 @@ img, video {
 }
 
 body {
-    overflow-x: hidden; /* Убираем горизонтальный скролл страницы */
+    overflow-x: hidden; /* Убираем горизонтальный скролл */
 }
 
-/* Таблицы скроллятся внутри себя, не ломая страницу */
 .table-wrapper {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
 
 /* =========================================================
-   Адаптация для планшетов и мобильных (до 768px)
+   МОБИЛЬНАЯ ВЕРСИЯ (до 768px)
    ========================================================= */
 @media (max-width: 768px) {
-    /* --- Шапка и навигация --- */
+    
+    /* --- 1. Шапка --- */
     .site-header__inner {
         display: flex;
-        flex-direction: column; /* Логотип и меню встают друг под друга */
+        flex-direction: column;
         align-items: center;
-        padding: var(--space-md); /* Чуть уменьшаем отступы */
-    }
-
-    .site-nav {
-        width: 100%;
+        gap: 15px;
+        padding: 15px;
     }
 
     .site-nav__list {
-        flex-wrap: wrap; /* Разрешаем ссылкам переноситься на новую строку */
+        flex-wrap: wrap;
         justify-content: center;
-        margin-top: var(--space-sm);
-        gap: 6px; /* Уменьшаем зазор */
+        gap: 10px;
+        margin-top: 10px;
     }
 
-    .site-nav__link {
-        padding: 6px 10px;
-        font-size: 14px;
+    .logo {
+        margin-right: 0;
+        justify-content: center;
     }
 
-    /* --- Сетка популярных товаров (на главной и в каталоге) --- */
+    /* --- 2. Сетка товаров (2 в ряд) --- */
     .products-grid {
-        grid-template-columns: 1fr; /* Одна колонка на телефоне */
-        gap: var(--space-md);
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
     }
 
-    /* --- Карточки товаров (product.html) --- */
-    .product-row {
-        grid-template-columns: 1fr; /* Картинка и текст друг под другом */
-        gap: var(--space-md);
-    }
-    
-    .product-row__image {
-        height: 200px; /* Уменьшаем высоту картинки на телефоне */
-        font-size: 60px;
+    /* Уменьшаем карточки, чтобы влезли в 2 колонки */
+    .product-card {
+        padding: 10px !important;
     }
 
-    .product-row__footer {
-        align-items: center; /* Центрируем кнопку и цену */
-        text-align: center;
+    .product-card__title {
+        font-size: 14px !important;
+        line-height: 1.2;
+        min-height: 34px; /* Чтобы карточки были одной высоты */
     }
 
-    /* --- Каталог: Фильтры и товары --- */
+    .product-card__description {
+        font-size: 12px !important;
+        line-height: 1.3;
+        margin-bottom: 8px;
+        flex-grow: 1;
+    }
+
+    .product-card__price {
+        font-size: 14px !important;
+    }
+
+    .product-card__image-wrapper {
+        height: 120px !important; /* Картинка меньше */
+    }
+
+    .product-card__button {
+        font-size: 12px !important;
+        padding: 8px 5px !important;
+    }
+
+    /* Кнопки "В корзину" и "Подробнее" в столбик */
+    .product-card__actions {
+        flex-direction: column; 
+        gap: 5px !important;
+    }
+
+    /* --- 3. Блок "О нас" (главная) --- */
+    .about-section > div {
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+
+    .about-image-wrapper {
+        min-height: 200px !important;
+        max-height: 250px !important;
+        width: 100%;
+    }
+
+    .about-image {
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .about-content h2 {
+        font-size: 22px !important;
+    }
+
+    .about-description {
+        font-size: 14px !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* Кнопка "Перейти к покупкам" на всю ширину */
+    .about-button {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding: 12px !important;
+    }
+
+    /* --- 4. Каталог (фильтры сверху) --- */
     .catalog-layout {
-        grid-template-columns: 1fr; /* Фильтры встают над товарами */
+        grid-template-columns: 1fr !important;
         grid-template-areas: 
-            "filters" 
+            "filters"
             "products";
-        gap: var(--space-md);
+        gap: 20px;
     }
 
-    /* --- Форма заявки (order.html) --- */
+    .catalog-filters {
+        width: 100%;
+    }
+
+    /* --- 5. Корзина (в одну колонку) --- */
+    .cart-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        overflow: hidden;
+    }
+
+    .cart-summary-panel {
+        position: static !important;
+        width: 100% !important;
+    }
+
+    /* --- 6. Блоки на странице "О нас" --- */
+    /* Статистика (5+, 10 000+ и т.д.) — 2 в ряд */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+    }
+    .stat-card {
+        padding: 15px !important;
+    }
+    .stat-number {
+        font-size: 24px !important;
+    }
+
+    /* "Почему выбирают нас" — 2 в ряд, последняя на всю ширину */
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+    }
+    .feature-card {
+        padding: 15px 10px !important;
+    }
+    .feature-card:last-child {
+        grid-column: span 2;
+    }
+    .feature-card h3 {
+        font-size: 14px !important;
+    }
+    .feature-card p {
+        font-size: 12px !important;
+    }
+
+    /* --- 7. Формы --- */
     .order-form {
-        padding: var(--space-md); /* Уменьшаем внутренние отступы */
-        margin-top: var(--space-md);
+        padding: 15px !important;
     }
-
     .order-form__actions {
-        flex-direction: column; /* Кнопки друг под другом */
+        flex-direction: column;
+    }
+    .order-form__actions .button {
+        width: 100%;
+    }
+        /* --- Блок "О нас" на странице about.html --- */
+    /* Ищем контейнер, где лежат картинка и текст */
+    .about-container {
+        display: flex !important;
+        flex-direction: column !important; /* Картинка сверху, текст снизу */
+        gap: 20px !important;
     }
 
-    .order-form__actions .button {
-        width: 100%; /* Кнопки на всю ширину */
+    /* Картинка на странице О нас */
+    .about-image-wrapper {
+        width: 100% !important;
+        max-height: 250px !important; /* Ограничиваем высоту */
+        min-height: 200px !important;
+        border-radius: 12px;
+        overflow: hidden;
     }
-    
-    /* Отступ для контента, чтобы шапка не перекрывала текст */
+
+    .about-image {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    /* Текст на странице О нас */
+    .about-content {
+        width: 100% !important;
+    }
+
+    .about-content h2 {
+        font-size: 24px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .about-description {
+        font-size: 15px !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* Убираем декоративную линию (бордер), если она мешает */
+    .about-content > div:first-child {
+        border-left: none !important;
+        padding-left: 0 !important;
+    }    /* --- Блок "Почему выбирают нас" на странице О нас --- */
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr) !important; /* 2 колонки */
+        gap: 15px !important;
+    }
+
+    .feature-card {
+        padding: 20px 15px !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start; /* Текст прижат к верху */
+        height: 100%; /* Карточки одинаковой высоты */
+    }
+
+    .feature-icon {
+        width: 50px !important;
+        height: 50px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .feature-card h3 {
+        font-size: 15px !important;
+        margin-bottom: 8px !important;
+        line-height: 1.3;
+    }
+
+    .feature-card p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        margin: 0;
+    }
+
+    /* Третья карточка (Поддержка) на всю ширину */
+    .feature-card:last-child {
+        grid-column: span 2;
+    }
+        /* --- Исправляем блоки с промокодом и бонусами в корзине --- */
+    /* Ищем любой div, у которого в style прописан grid-template-columns */
+    .cart-items-section div[style*="grid-template-columns"] {
+        display: flex !important;
+        flex-direction: column !important; /* В одну колонку */
+        gap: 20px !important;
+    }
+
+    /* Делаем карточки промокода и бонусов на всю ширину */
+    .cart-items-section div[style*="grid-template-columns"] > div {
+        width: 100% !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* Убираем горизонтальный скролл у всей корзины */
+    .cart-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        overflow: hidden;
+    }
+        /* Блок с промокодом и бонусами (в одну строку) */
+    .cart-items-section div[style*="grid-template-columns: 1fr 1fr"] {
+        display: flex !important;
+        flex-direction: row !important; /* Ставим в ряд */
+        gap: 10px !important;
+        align-items: stretch;
+    }
+
+    /* Сами карточки делаем узкими и компактными */
+    .cart-items-section div[style*="grid-template-columns: 1fr 1fr"] > div {
+        width: calc(50% - 5px) !important; /* Ровно половина ширины */
+        padding: 15px 10px !important; /* Уменьшаем отступы */
+        margin: 0 !important;
+    }
+
+    /* Уменьшаем шрифты внутри карточек */
+    .cart-items-section div[style*="grid-template-columns: 1fr 1fr"] h3 {
+        font-size: 14px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .cart-items-section div[style*="grid-template-columns: 1fr 1fr"] p {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+    }
+
+    .cart-items-section div[style*="grid-template-columns: 1fr 1fr"] input {
+        font-size: 12px !important;
+        padding: 8px !important;
+    }
+
+    .cart-items-section div[style*="grid-template-columns: 1fr 1fr"] .button {
+        padding: 8px 10px !important;
+        font-size: 12px !important;
+    }
+        /* Поле ввода внутри карточки с промокодом */
+    .cart-items-section div[style*="grid-template-columns: 1fr 1fr"] input {
+        width: 100% !important; /* Растягиваем на всю ширину карточки */
+        max-width: 100% !important;
+        box-sizing: border-box !important; /* Отступы не увеличивают ширину */
+        font-size: 12px !important;
+        padding: 8px 10px !important;
+        display: block !important;
+        margin: 0 !important;
+    }
+    /* --- Карточка товара в корзине (мобильная версия) --- */
+    .product-row {
+        display: grid !important;
+        grid-template-columns: 80px 1fr !important; /* Картинка 80px, текст на всё остальное */
+        grid-template-areas: 
+            "img title"
+            "img price" !important;
+        gap: 10px 15px !important;
+        padding: 15px !important;
+        align-items: center;
+    }
+
+    /* Картинка слева */
+    .product-row__image-wrapper {
+        grid-area: img;
+        width: 80px !important;
+        height: 80px !important;
+        background: transparent !important;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .product-row__image-wrapper img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    /* Название */
+    .product-row__content h3 {
+        grid-area: title;
+        font-size: 16px !important;
+        margin: 0 0 5px 0 !important;
+        align-self: end;
+    }
+
+    /* Цена и кнопка */
+    .product-row__content > div:last-child {
+        grid-area: price;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .product-row__price {
+        font-size: 16px !important;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    .product-row__content .button {
+        padding: 6px 12px !important;
+        font-size: 12px !important;
+    }
+
+    /* Убираем серый фон вокруг картинки */
+    .product-row__image-wrapper {
+        width: 80px !important;
+        height: 80px !important;
+        background: transparent !important; /* Убираем серый фон */
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .product-row__image-wrapper img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important; /* Картинка заполняет блок */
+    }
+    /* Отступ для якорей */
     section[id] {
-        scroll-margin-top: 300px; /* Увеличиваем, т.к. шапка стала выше */
+        scroll-margin-top: 300px;
     }
 }
 
 /* =========================================================
-   Адаптация для планшетов (от 768px до 1024px)
+   ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (до 380px)
    ========================================================= */
-@media (min-width: 768px) and (max-width: 1024px) {
+@media (max-width: 380px) {
+    /* На самых узких телефонах делаем 1 товар в ряд */
     .products-grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшете */
+        grid-template-columns: 1fr !important;
     }
     
-    .catalog-layout {
-        grid-template-columns: 200px 1fr; /* Уменьшаем фильтры */
-    }
-
-    .product-row {
-        grid-template-columns: 200px 1fr; /* Уменьшаем картинку товара */
+    /* Статистику тоже в одну колонку */
+    .stats-grid {
+        grid-template-columns: 1fr !important;
     }
 }

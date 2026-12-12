@@ -2292,3 +2292,76 @@ body.dark-theme .logo-icon {
 .product-card__button:hover {
     background-color: var(--color-primary-dark); /* Темно-розовый при наведении */
 }
+/* ===============================
+   Блок статистики (О нас)
+   =============================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.stat-card {
+    background: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+/* ===============================
+   Блок "Почему выбирают нас"
+   =============================== */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(216, 27, 96, 0.05);
+    border: 1px solid #fce4ec;
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+/* ===============================
+   Корзина (десктоп)
+   =============================== */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 325px;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 60px;
+}
