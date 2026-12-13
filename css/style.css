@@ -1078,3 +1078,29 @@ body.dark-theme .order-form__textarea {
         justify-content: center;
     }
 }
+/* Контейнер для textarea и счётчика */
+.textarea-container {
+    display: flex;
+    flex-direction: column; /* Элементы идут друг под другом */
+    width: 400px; /* Фиксированная ширина, можете изменить или убрать, если нужно 100% */
+}
+
+/* Стили для самого поля */
+.order-form__textarea {
+    width: 100%; /* Занимает всю ширину контейнера (400px) */
+    height: 120px; /* Фиксированная высота */
+    resize: none; /* Запрет ручного растягивания */
+    overflow: auto; /* Скролл при переполнении */
+    box-sizing: border-box; /* Чтобы рамки не увеличивали размер */
+    padding: 10px;
+    font-family: inherit;
+}
+
+/* Стили для счётчика символов */
+.char-counter {
+    display: block; /* Делает элемент блочным, чтобы он встал на новую строку */
+    text-align: right; /* Прижимает текст к правому краю */
+    margin-top: 5px; /* Отступ сверху от рамки */
+    color: #888; /* Цвет текста (сделайте нужный вам) */
+    font-size: 12px;
+}

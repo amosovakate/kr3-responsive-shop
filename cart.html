@@ -147,48 +147,6 @@
 
                     </div>
                 </section>
-                <!-- ФОРМА ОФОРМЛЕНИЯ ЗАКАЗА (появляется, когда есть товары) -->
-                <div id="checkout-form-wrapper" style="display: none; margin-top: 40px; background: var(--color-bg); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
-                    <h2 style="margin-top: 0; margin-bottom: 20px;">Оформление заказа</h2>
-                    
-                    <form id="inline-checkout-form" novalidate>
-                        <div class="order-form__field">
-                            <label class="order-form__label" for="name">Ваше имя *</label>
-                            <input class="order-form__input" id="name" name="name" type="text" placeholder="Иван Иванов" required minlength="2">
-                            <small class="error-message" id="error-name"></small>
-                        </div>
-
-                        <div class="order-form__field">
-                            <label class="order-form__label" for="phone">Телефон *</label>
-                            <input class="order-form__input" id="phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" required>
-                            <small class="error-message" id="error-phone"></small>
-                        </div>
-
-                        <div class="order-form__field">
-                            <label class="order-form__label" for="email">E-mail *</label>
-                            <input class="order-form__input" id="email" name="email" type="email" placeholder="example@mail.ru" required>
-                            <small class="error-message" id="error-email"></small>
-                        </div>
-
-                        <div class="order-form__field">
-                            <label class="order-form__label" for="address">Адрес доставки *</label>
-                            <input class="order-form__input" id="address" name="address" type="text" placeholder="Город, улица, дом" required>
-                            <small class="error-message" id="error-address"></small>
-                        </div>
-
-                        <div class="order-form__field">
-                            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer;">
-                                <input type="checkbox" id="agree" required>
-                                Я согласен с условиями обработки персональных данных
-                            </label>
-                            <small class="error-message" id="error-agree"></small>
-                        </div>
-
-                        <button type="submit" class="button button--primary" style="width: 100%; padding: 15px; font-size: 18px; margin-top: 10px;">
-                            Подтвердить заказ
-                        </button>
-                    </form>
-                </div>
             </div>
 
             <!-- ПРАВАЯ ЧАСТЬ: Блок оформления (Sticky) -->
@@ -406,6 +364,7 @@
     <script src="js/scroll-top.js"></script>
     <script src="js/wishlist.js"></script> 
     <script src="js/header.js"></script>
+    <script src="js/count.js"></script>
     <!-- Модальное окно оформления заказа -->
     <dialog id="checkout-dialog" style="width: min(100% - 32px, 500px); padding: 0; border: none; border-radius: var(--radius-lg);">
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--color-border); background: var(--color-surface);">
@@ -430,8 +389,19 @@
             </div>
             <div class="order-form__field">
                 <label class="order-form__label" for="address">Адрес доставки *</label>
-                <input class="order-form__input" id="address" name="address" type="text" placeholder="Город, улица, дом" required>
+                <input class="order-form__input" id="address" name="address" type="text" placeholder="Улица, дом, подъезд" required>
                 <small class="error-message" id="error-address"></small>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="comment">Комментарий к заказу</label>
+                
+                <!-- Оборачиваем в div, чтобы контролировать положение -->
+                <div class="textarea-container">
+                <textarea class="order-form__textarea" id="comment" name="comment" rows="3" maxlength="300" placeholder="Например: позвонить за час, нужна открытка с текстом, код домофона" style="width: 450px; height: 100px; resize: none; overflow: auto; box-sizing: border-box;"></textarea>
+                    
+                    <!-- Счётчик -->
+                    <small class="char-counter" id="comment-counter">0 / 300</small>
+                </div>
             </div>
             <div class="order-form__field">
                 <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">

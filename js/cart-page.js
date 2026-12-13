@@ -246,10 +246,38 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!agree.checked) { document.getElementById('error-agree').textContent = 'Нужно согласие'; isValid = false; }
 
             if (isValid) {
-                localStorage.removeItem('shoply-cart');
-                localStorage.removeItem('shoply-discount');
-                checkoutDialog.close();
-                showOrderSuccess();
+                // Собираем данные из формы
+                const orderData = {
+                    name: document.getElementById('name').value,
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    address: document.getElementById('address').value,
+                    comment: document.getElementById('comment').value, 
+                    total: totalPriceEl.textContent // Берем итоговую сумму из корзины
+                };
+
+                // Отправляем на Go-сервер
+                fetch('/api/order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Очищаем корзину и скидку
+                        localStorage.removeItem('shoply-cart');
+                        localStorage.removeItem('shoply-discount');
+                        
+                        checkoutDialog.close();
+                        showOrderSuccess();
+                    } else {
+                        alert('Ошибка при отправке заказа на сервер');
+                    }
+                })
+                .catch(error => {
+                    console.error('Ошибка:', error);
+                    alert('Сервер Go не запущен или произошла ошибка');
+                });
             }
         });
     }
@@ -347,7 +375,71 @@ function showOrderSuccess() {
         window.location.href = 'index.html';
     }, 3000);
 }
+// ===============================
+// МАСКА ДЛЯ ВВОДА ТЕЛЕФОНА
+// ===============================
+document.addEventListener('DOMContentLoaded', function() {
+    const phoneInput = document.getElementById('phone');
+    
+    if (phoneInput) {
+        // Устанавливаем начальное значение +7 (если пусто)
+        if (!phoneInput.value) {
+            phoneInput.value = '+7 (';
+        }
 
+        // Обработчик ввода
+        phoneInput.addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, ''); // Удаляем все НЕ цифры
+            
+            // Если пользователь пытается удалить всё, оставляем +7 (
+            if (value.length === 0) {
+                this.value = '';
+                return;
+            }
+
+            // Если первая цифра не 7, принудительно ставим 7 (или убираем лишние 8)
+            if (value[0] === '8') {
+                value = '7' + value.substring(1);
+            }
+            if (value[0] !== '7') {
+                value = '7' + value;
+            }
+
+            // Форматируем строку
+            let formattedValue = '+7 ';
+            
+            if (value.length > 1) {
+                formattedValue += '(' + value.substring(1, 4);
+            }
+            if (value.length >= 4) {
+                formattedValue += ') ' + value.substring(4, 7);
+            }
+            if (value.length >= 7) {
+                formattedValue += '-' + value.substring(7, 9);
+            }
+            if (value.length >= 9) {
+                formattedValue += '-' + value.substring(9, 11);
+            }
+
+            // Записываем отформатированное значение обратно в поле
+            this.value = formattedValue;
+        });
+
+        // Обработчик удаления (Backspace), чтобы не удалялось +7 ( 
+        phoneInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Backspace' && this.value === '+7 (') {
+                e.preventDefault(); // Не даем удалить префикс
+            }
+        });
+
+        // Ограничиваем ввод только цифрами (защита от букв)
+        phoneInput.addEventListener('keypress', function(e) {
+            if (!/[0-9]/.test(e.key)) {
+                e.preventDefault();
+            }
+        });
+    }
+});
 // Добавляем CSS-анимацию для полоски прогресса
 const style = document.createElement('style');
 style.textContent = `
