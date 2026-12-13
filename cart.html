@@ -14,46 +14,80 @@
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-            
-            <!-- ЛЕВАЯ ЧАСТЬ: Логотип -->
+
+            <!-- ЛОГОТИП -->
             <div class="logo">
                 <span class="logo-icon">🌺</span> Fleur
             </div>
 
-            <!-- ПРАВАЯ (ЦЕНТРАЛЬНАЯ) ЧАСТЬ: Меню -->
-            <nav class="site-nav" aria-label="Основная навигация">
+            <!-- КНОПКА БУРГЕР-МЕНЮ -->
+            <button
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                type="button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="mobile-nav"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- НАВИГАЦИЯ -->
+            <nav class="site-nav" id="mobile-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
+
                     <li class="site-nav__item">
-                        <a class="site-nav__link" href="index.html">Главная</a>
+                        <a class="site-nav__link=" href="index.html">
+                            Главная
+                        </a>
                     </li>
+
                     <li class="site-nav__item">
                         <a class="site-nav__link" href="catalog.html">Каталог</a>
                     </li>
+
                     <li class="site-nav__item">
                         <a class="site-nav__link" href="about.html">О нас</a>
                     </li>
+
                     <li class="site-nav__item">
                         <a class="site-nav__link" href="contacts.html">Контакты</a>
                     </li>
 
-                    <!-- ИКОНКА ТЕМЫ (Луна) -->
+                    <!-- ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ -->
                     <li class="site-nav__item">
-                        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему" style="background: none; border: none; font-size: 24px; cursor: pointer; padding: 0;">🌙</button>
+                        <button
+                            id="theme-toggle"
+                            class="theme-toggle"
+                            type="button"
+                            aria-label="Переключить тему"
+                            style="background:none; border:none; font-size:24px; cursor:pointer; padding:0;"
+                        >🌙</button>
                     </li>
-                    <!-- ИКОНКА ИЗБРАННОГО (Сердечко) -->
+
+                    <!-- ИЗБРАННОЕ -->
                     <li class="site-nav__item">
-                        <a href="#" class="wishlist-link" id="wishlist-link" aria-label="Избранное" style="font-size: 20px;">
+                        <a
+                            href="#"
+                            class="wishlist-link"
+                            id="wishlist-link"
+                            aria-label="Избранное"
+                            style="font-size:20px;"
+                        >
                             ❤️ <span id="wishlist-count">0</span>
                         </a>
                     </li>
 
-                    <!-- ИКОНКА КОРЗИНЫ (Идет после избранного и темы) -->
+                    <!-- КОРЗИНА -->
                     <li class="site-nav__item">
                         <a class="site-nav__link site-nav__link--active" href="cart.html">🛒</a>
                     </li>
 
                 </ul>
             </nav>
+
         </div>
     </header>
 
@@ -169,7 +203,6 @@
                         <select id="delivery-method" class="order-form__select" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
                             <option value="0">Самовывоз (0 руб.)</option>
                             <option value="300">Курьером по Москве (+300 руб.)</option>
-                            <option value="500">Почта России (+500 руб.)</option>
                         </select>
                     </div>
                     <div class="delivery-option--checkbox" style="margin-top: 10px;">
@@ -372,6 +405,7 @@
     <script src="js/theme.js"></script>
     <script src="js/scroll-top.js"></script>
     <script src="js/wishlist.js"></script> 
+    <script src="js/header.js"></script>
     <!-- Модальное окно оформления заказа -->
     <dialog id="checkout-dialog" style="width: min(100% - 32px, 500px); padding: 0; border: none; border-radius: var(--radius-lg);">
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--color-border); background: var(--color-surface);">

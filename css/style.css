@@ -963,3 +963,118 @@ body.dark-theme .order-form__textarea {
     color: var(--color-muted);
     padding: var(--space-xl) 0;
 }
+
+/* =========================================
+   МОБИЛЬНАЯ ШАПКА FLEUR
+========================================= */
+
+/* На компьютере бургер скрыт */
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    .site-header__inner {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+        padding: 15px 20px;
+    }
+
+    /* Логотип */
+    .logo {
+        margin: 0;
+        font-size: 24px;
+    }
+
+    /* Кнопка бургера */
+    .mobile-menu-toggle {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: var(--color-primary);
+        cursor: pointer;
+        position: relative;
+        z-index: 101;
+    }
+
+    .mobile-menu-toggle span {
+        display: block;
+        width: 23px;
+        height: 2px;
+        background: white;
+        border-radius: 2px;
+        transition: 0.3s;
+    }
+
+    /* Анимация крестика */
+    .mobile-menu-toggle.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-toggle.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Навигация */
+    .site-nav {
+        display: flex;
+        flex: 0 0 100%;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        opacity: 0;
+        padding: 0;
+        transition: max-height 0.35s ease,
+                    opacity 0.3s ease,
+                    padding 0.35s ease,
+                    visibility 0s linear 0.35s;
+    }
+
+    /* Открытое меню */
+    .site-nav.is-open {
+        max-height: 450px;
+        visibility: visible;
+        opacity: 1;
+        padding-top: 20px;
+        transition: max-height 0.35s ease,
+                    opacity 0.3s ease,
+                    padding 0.35s ease;
+    }
+
+    .site-nav__list {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        width: 100%;
+        gap: 15px;
+        padding: 10px 0;
+    }
+
+    .site-nav__item {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .wishlist-link {
+        justify-content: center;
+    }
+}

@@ -403,6 +403,138 @@ body {
     section[id] {
         scroll-margin-top: 300px;
     }
+
+/* --- 1. Мобильная шапка Fleur --- */
+
+.site-header__inner {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 15px 20px;
+}
+
+/* Логотип */
+.logo {
+    font-size: 24px;
+    margin-right: 0;
+    justify-content: flex-start;
+}
+
+/* Кнопка бургера */
+.mobile-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary);
+    cursor: pointer;
+    z-index: 101;
+}
+
+/* Полоски бургера */
+.mobile-menu-toggle span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    background-color: var(--color-white);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Анимация крестика */
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Закрытое меню */
+.site-nav {
+    grid-area: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    flex: 0 0 100%;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    padding-top: 0;
+    transition:
+        max-height 0.35s ease,
+        opacity 0.25s ease,
+        padding 0.35s ease,
+        visibility 0s linear 0.35s;
+}
+
+/* Открытое меню */
+.site-nav.is-open {
+    max-height: 450px;
+    opacity: 1;
+    visibility: visible;
+    padding-top: 15px;
+    transition:
+        max-height 0.35s ease,
+        opacity 0.25s ease,
+        padding 0.35s ease,
+        visibility 0s;
+}
+
+/* Вертикальный список */
+.site-nav__list {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 12px;
+    margin: 0;
+    padding: 10px 0;
+}
+
+/* Пункты меню */
+.site-nav__item {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Ссылки */
+.site-nav__link {
+    font-size: 18px;
+    padding: 8px 15px;
+}
+
+/* Избранное */
+.wishlist-link {
+    justify-content: center;
+}
+
+/* Переключатель темы */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 }
 
 /* =========================================================
@@ -419,3 +551,104 @@ body {
         grid-template-columns: 1fr !important;
     }
 }
+
+
+/* =================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* Контейнер шапки */
+    .site-header__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 20px;
+    }
+
+    /* Логотип */
+    .logo {
+        font-size: 28px;
+    }
+
+    /* Кнопка бургера */
+    .mobile-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: #d7195b;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    .mobile-menu-toggle span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: white;
+        border-radius: 2px;
+        transition: 0.3s ease;
+    }
+
+    /* Анимация превращения бургера в крестик */
+    .mobile-menu-toggle.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-toggle.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Скрытое меню */
+    .site-nav {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.35s ease, opacity 0.3s ease;
+    }
+
+    /* Открытое меню */
+    .site-nav.is-open {
+        max-height: 500px;
+        opacity: 1;
+        padding-top: 20px;
+    }
+
+    /* Вертикальное расположение пунктов */
+    .site-nav__list {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 15px 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .site-nav__item {
+        width: 100%;
+        text-align: center;
+    }
+
+    .site-nav__link {
+        font-size: 18px;
+    }
+
+}
+    /* Бургер по умолчанию скрыт */
+    .mobile-menu-toggle {
+        display: none;
+    }
