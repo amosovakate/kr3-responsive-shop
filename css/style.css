@@ -1104,3 +1104,151 @@ body.dark-theme .order-form__textarea {
     color: #888; /* Цвет текста (сделайте нужный вам) */
     font-size: 12px;
 }
+/* ===============================
+   Виджет чата
+   =============================== */
+.chat-widget {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 1000;
+}
+
+.chat-widget__toggle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-window {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  width: 320px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.chat-window__header {
+  background-color: var(--color-surface);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.chat-window__body {
+  padding: 15px;
+  height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #fafafa;
+}
+
+.chat-window__footer {
+  padding: 10px;
+  border-top: 1px solid var(--color-border);
+  background: #fff;
+}
+/* --- Сообщения чата --- */
+.chat-message {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.chat-message p {
+  margin: 0;
+}
+
+.chat-message--bot {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-message--user {
+  background-color: var(--color-primary);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+/* --- Кнопки быстрых ответов --- */
+.chat-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 15px;
+  border-top: 1px solid var(--color-border);
+  background: #fff;
+}
+
+.quick-reply-btn {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.quick-reply-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* --- Крестик закрытия чата --- */
+.chat-window__close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-muted);
+  padding: 0;
+}
+
+.chat-window__close:hover {
+  color: var(--color-danger);
+}
+
+/* --- Темная тема для чата --- */
+body.dark-theme .chat-window {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+body.dark-theme .chat-window__body {
+  background-color: var(--color-bg);
+}
+
+body.dark-theme .chat-window__footer {
+  background: var(--color-surface);
+}
