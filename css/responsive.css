@@ -652,3 +652,55 @@ body {
     .mobile-menu-toggle {
         display: none;
     }
+    /* =========================================================
+   ФУТЕР НА МОБИЛЬНЫХ — 3 КОЛОНКИ КАК НА ПК
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .site-footer {
+    padding: 30px 0;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr 1fr !important;
+    gap: 15px;
+    padding: 0 15px;
+  }
+
+  .footer-col .logo {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .footer-col p.description {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .footer-nav h3,
+  .footer-contacts h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .footer-nav a {
+    font-size: 12px;
+  }
+
+  .footer-nav li {
+    margin-bottom: 6px;
+  }
+
+  .contact-item {
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .contact-item .schedule {
+    font-size: 10px;
+  }
+
+  .contact-item span,
+  .contact-item a {
+    word-break: break-word;
+  }
+}
