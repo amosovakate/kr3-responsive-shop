@@ -652,8 +652,8 @@ body {
     .mobile-menu-toggle {
         display: none;
     }
-    /* =========================================================
-   ФУТЕР НА МОБИЛЬНЫХ — 3 КОЛОНКИ КАК НА ПК
+/* =========================================================
+   ФУТЕР НА МОБИЛЬНЫХ: 1 СТРОКА ИНФО, НИЖЕ НАВИГАЦИЯ + КОНТАКТЫ
    ========================================================= */
 @media screen and (max-width: 768px) {
   .site-footer {
@@ -661,42 +661,68 @@ body {
   }
 
   .footer-container {
-    grid-template-columns: 1fr 1fr 1fr !important;
-    gap: 15px;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; /* 2 колонки во втором ряду */
+    grid-template-areas:
+      "info info"
+      "nav contacts";
+    gap: 20px 15px;
     padding: 0 15px;
   }
 
+  /* 1-я колонка (лого + описание) на всю ширину */
+  .footer-container > .footer-col:first-child {
+    grid-area: info;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Навигация слева */
+  .footer-nav {
+    grid-area: nav;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Контакты справа */
+  .footer-contacts {
+    grid-area: contacts;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Уменьшаем шрифты */
   .footer-col .logo {
-    font-size: 18px;
+    font-size: 20px;
     margin-bottom: 10px;
   }
 
   .footer-col p.description {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.4;
   }
 
   .footer-nav h3,
   .footer-contacts h3 {
-    font-size: 14px;
+    font-size: 15px;
     margin-bottom: 12px;
   }
 
   .footer-nav a {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .footer-nav li {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .contact-item {
-    font-size: 11px;
-    gap: 6px;
+    font-size: 12px;
+    gap: 8px;
   }
 
   .contact-item .schedule {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .contact-item span,
